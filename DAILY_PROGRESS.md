@@ -2,6 +2,30 @@
 
 Verified work only. Newest first.
 
+## 2026-11-29
+
+**Implemented**
+- **The finish card compares the run with your old best.** The line under the time used to read
+  only "Your best: 1:23.4". It now says by how much: "1.4 s faster than your old best (1:23.4)."
+  on a new best, "Your best: 1:23.4 · 0.8 s off" on a slower run ("under 0.1 s" for a hair, and
+  "matched it exactly" for a tie). A first run still reads "Best time saved on this device."
+  Near misses now read as near misses, which should make "Race again" more tempting. Nothing new
+  is stored.
+
+**Verified**
+- Build: 0 TS errors. Unit: 131 passed (3 new in `tests/race.test.ts`: first run, faster, slower,
+  tiny gaps and a tie). Browser: 12 of 12 passed locally; the race test checks the first-run line,
+  and the daily test now races today's route twice and checks the second card's comparison line.
+  Looked at the new `screenshots/race-finish-repeat.png` on a 390×844 phone: one line, readable,
+  no overlap.
+- GitHub Actions run 46230915963 (commit 14c901f): build, e2e and deploy all succeeded on the first
+  attempt. Live.
+- Not verified: whether players notice or race again more. Needs a human.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-11-28
 
 **Implemented**
