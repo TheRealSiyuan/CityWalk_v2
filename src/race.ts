@@ -115,6 +115,20 @@ export function formatTime(t: number): string {
   return `${m}:${s.toFixed(1).padStart(4, '0')}`;
 }
 
+/**
+ * The finish card's line under the time: how this run compares with your best before it
+ * (`prevBest`, null if never raced). Says by how much you improved, or how far off you were, so a
+ * near miss reads as one ("0.4 s off").
+ */
+export function bestLine(time: number, prevBest: number | null): string {
+  if (prevBest === null) return 'Best time saved on this device.';
+  const d = Math.abs(prevBest - time);
+  const by = d < 0.05 ? 'under 0.1 s' : `${d.toFixed(1)} s`;
+  if (time < prevBest) return `${by} faster than your old best (${formatTime(prevBest)}).`;
+  if (time === prevBest) return `Your best: ${formatTime(prevBest)} · matched it exactly`;
+  return `Your best: ${formatTime(prevBest)} · ${by} off`;
+}
+
 /** UTC calendar day, e.g. "2026-10-27": the daily route changes at the same moment for everyone. */
 export function dayKey(d: Date = new Date()): string {
   return d.toISOString().slice(0, 10);

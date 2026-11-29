@@ -358,6 +358,7 @@ test('race: pick a route, count down, take every checkpoint, finish and keep a p
   await expect(page.locator('#race-done')).toBeVisible();
   await expect(page.locator('#card')).not.toHaveClass(/\bon\b/); // nor the finish card
   await expect(page.locator('#done-kicker')).toContainText('new personal best');
+  await expect(page.locator('#done-best')).toHaveText('Best time saved on this device.'); // first run: nothing to compare
   await expect(page.locator('#done-share')).toHaveText('Challenge a friend'); // fixed routes share a ghost too
   // a teleported run is far inside the gold target; a first medal on the route is a new one
   await expect(page.locator('#done-medal')).toHaveText('New gold medal!');
@@ -451,6 +452,20 @@ test('daily challenge: listed first, starts a 4-stop route for today', async ({ 
   await page.screenshot({ path: 'screenshots/daily-share.png' });
   await page.locator('#done-close').tap();
   await expect(page.locator('#daily-badge')).toBeHidden(); // today's time is set
+
+  // a second run says how it compares with the first: faster by, or off by, so many seconds
+  await page.locator('#race-btn').tap();
+  await page.locator('#routes li').first().locator('button').tap();
+  await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
+  for (const [x, z] of stops) {
+    await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
+    await page.waitForTimeout(400);
+  }
+  await expect(page.locator('#race-done')).toBeVisible();
+  await expect(page.locator('#done-best')).toHaveText(
+    /^((\d+\.\d|under 0\.1) s faster than your old best \(\d:\d\d\.\d\)\.|Your best: \d:\d\d\.\d · ((\d+\.\d|under 0\.1) s off|matched it exactly))$/,
+  );
+  await page.screenshot({ path: 'screenshots/race-finish-repeat.png' });
   expect(errors).toEqual([]);
 });
 

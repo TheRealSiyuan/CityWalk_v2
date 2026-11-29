@@ -12,7 +12,7 @@ import { LANDMARKS, SPAWN, type Landmark } from './world/data';
 import { challengeFromHash, decodeChallenge, encodeChallenge, rivalLine, type Challenge } from './challenge';
 import { GhostRecorder, decodeGhost, encodeGhost, ghostPose, liveDelta, splitDelta, type Ghost, type GhostPose } from './ghost';
 import { lookScale } from './settings';
-import { ROUTES, Race, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTimes, raceShareText, roomResultText, routeById, routeGoal, targetResult, targetText, type Route } from './race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTimes, raceShareText, roomResultText, routeById, routeGoal, targetResult, targetText, type Route } from './race';
 import { WATER_Y, groundHeight } from './world/river';
 import { parsePortal, portalRules } from './portal';
 import { AimLine } from './render/aimline';
@@ -154,7 +154,7 @@ const race = new Race(
       splits.push(t);
       if (i < total - 1) ui.toast(`${stop.name}  ${formatTime(t)}${d === null ? '' : `  ${signed(d)}`}`);
     },
-    onFinish: (t, best, isNew) => {
+    onFinish: (t, _best, isNew) => {
       sfx.discover();
       ui.raceHud(false);
       beacon.visible = false;
@@ -179,7 +179,7 @@ const race = new Race(
       const medal = race.route ? medalLine(race.route, t, prevBest) : '';
       const tier = race.route ? (medalFor(race.route, t) ?? '') : '';
       const upgraded = !!race.route && medalUpgrade(race.route, prevBest, t) !== null;
-      ui.raceFinished(name, formatTime(t), best !== null ? formatTime(best) : '', isNew, share, !!code, vs, medal, tier, upgraded);
+      ui.raceFinished(name, formatTime(t), bestLine(t, prevBest), isNew, share, !!code, vs, medal, tier, upgraded);
       refreshDailyBadge();
     },
   },

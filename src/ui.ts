@@ -401,7 +401,7 @@ export class UI {
    * `shareText` shows a button that shares it, labelled for a ghost link
    * when `challenge` is set. `rival` says how the run compares with a friend's.
    */
-  raceFinished(route: string, time: string, best: string, isNew: boolean, shareText = '', challenge = false, rival = '', medal = '', medalTier = '', medalNew = false): void {
+  raceFinished(route: string, time: string, bestText: string, isNew: boolean, shareText = '', challenge = false, rival = '', medal = '', medalTier = '', medalNew = false): void {
     this.doneShare = shareText;
     $('done-share').hidden = !shareText;
     $('done-share').textContent = challenge ? 'Challenge a friend' : 'Share today’s time';
@@ -419,7 +419,7 @@ export class UI {
     $('card').classList.remove('on');
     $('done-kicker').textContent = isNew ? `${route} · new personal best` : route;
     $('done-time').textContent = time;
-    $('done-best').textContent = isNew ? 'Best time saved on this device.' : `Your best: ${best}`;
+    $('done-best').textContent = bestText;
     $('race-done').hidden = false;
   }
 

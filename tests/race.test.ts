@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANDMARKS } from '../src/world/data';
 import { CONFIG } from '../src/config';
-import { ROUTES, Race, canQuickRestart, dailyRoute, dayKey, formatTime, targetResult, targetText, type BestStore } from '../src/race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, dayKey, formatTime, targetResult, targetText, type BestStore } from '../src/race';
 
 const memStore = (): BestStore & { data: Record<string, number> } => {
   const data: Record<string, number> = {};
@@ -186,5 +186,20 @@ describe('quick restart key', () => {
   });
   it('is a key that does not clash with movement, jump or swing', () => {
     expect(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyE', 'ShiftLeft', 'ShiftRight']).not.toContain(CONFIG.keys.restartRace);
+  });
+});
+
+describe('finish card best line', () => {
+  it('first run on a route says the time was saved', () => {
+    expect(bestLine(83.4, null)).toBe('Best time saved on this device.');
+  });
+  it('a new best says by how much it beat the old one', () => {
+    expect(bestLine(82.0, 83.4)).toBe('1.4 s faster than your old best (1:23.4).');
+    expect(bestLine(83.38, 83.4)).toBe('under 0.1 s faster than your old best (1:23.4).');
+  });
+  it('a slower run says how far off it was', () => {
+    expect(bestLine(84.2, 83.4)).toBe('Your best: 1:23.4 · 0.8 s off');
+    expect(bestLine(83.42, 83.4)).toBe('Your best: 1:23.4 · under 0.1 s off');
+    expect(bestLine(83.4, 83.4)).toBe('Your best: 1:23.4 · matched it exactly');
   });
 });
