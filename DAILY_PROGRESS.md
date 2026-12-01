@@ -15,6 +15,8 @@ Verified work only. Newest first.
 - Build: 0 TS errors. Unit: 132 passed (1 new in `tests/race.test.ts`: each medal, a ghost link,
   no medal, and the old call shape unchanged). Browser: 12 of 12 passed locally; the daily test now
   checks the shared text names the same medal as the finish card.
+- GitHub Actions run 46586141273 (commit d00708e): build, e2e and deploy all succeeded on the first
+  attempt. Live.
 - Not verified: how the medal emoji looks in each chat app, or whether more friends click. Needs a human.
 
 **Money earned:** £0 (not yet published on a paying channel).
