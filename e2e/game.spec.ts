@@ -449,6 +449,10 @@ test('daily challenge: listed first, starts a 4-stop route for today', async ({ 
   expect(shared).toHaveLength(1);
   expect(shared[0]).toMatch(/CityWalk Daily · \d+ \w+: I raced it in \d:\d\d\.\d/);
   expect(shared[0]).toContain('?room=');
+  // the shared text names the same medal the finish card shows (or none when the card has none)
+  const tier = (await page.locator('#done-medal').getAttribute('class'))?.split(' ')[0] ?? '';
+  if (tier) expect(shared[0]).toContain(`${tier[0].toUpperCase()}${tier.slice(1)} medal)`);
+  else expect(shared[0]).not.toContain('medal');
   await page.screenshot({ path: 'screenshots/daily-share.png' });
   await page.locator('#done-close').tap();
   await expect(page.locator('#daily-badge')).toBeHidden(); // today's time is set

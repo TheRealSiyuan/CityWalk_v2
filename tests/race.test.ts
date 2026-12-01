@@ -123,6 +123,15 @@ describe('daily share text', () => {
     expect(raceShareText(route.name, '1:23.4', 'https://example.test/')).toMatch(/ https:\/\/example\.test\/$/);
     expect(raceShareText(route.name, '1:23.4', 'https://example.test/#c=abc', true)).toMatch(/Race my ghost.* https:\/\/example\.test\/#c=abc$/);
   });
+  it('names the medal the run earned, and nothing when it earned none', async () => {
+    const { raceShareText } = await import('../src/race');
+    const route = dailyRoute('2026-10-29');
+    expect(raceShareText(route.name, '0:35.0', '', false, 'gold')).toContain('I raced it in 0:35.0 (🥇 Gold medal). Same route');
+    expect(raceShareText(route.name, '0:50.0', '', false, 'silver')).toContain('(🥈 Silver medal)');
+    expect(raceShareText(route.name, '1:10.0', 'https://example.test/#c=x', true, 'bronze')).toMatch(/\(🥉 Bronze medal\)\. Race my ghost.* https:\/\/example\.test\/#c=x$/);
+    expect(raceShareText(route.name, '9:59.0', '', false, null)).not.toMatch(/medal|🥇|🥈|🥉/);
+    expect(raceShareText(route.name, '9:59.0')).toBe(raceShareText(route.name, '9:59.0', '', false, null));
+  });
 });
 
 describe('racing a friend’s room time', () => {

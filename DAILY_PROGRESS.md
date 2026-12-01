@@ -2,6 +2,25 @@
 
 Verified work only. Newest first.
 
+## 2026-12-01
+
+**Implemented**
+- **Shared race messages name the medal you earned.** "Share today’s time" and "Challenge a friend"
+  used to say only "I raced it in 1:23.4". A run that earns a medal now reads
+  "I raced it in 1:23.4 (🥈 Silver medal). Same route for everyone today. Can you beat it?", so a
+  friend sees there is something to aim for. A run with no medal reads as before. The medal is the
+  one this run earned (the same one the finish card shows). Nothing new is stored.
+
+**Verified**
+- Build: 0 TS errors. Unit: 132 passed (1 new in `tests/race.test.ts`: each medal, a ghost link,
+  no medal, and the old call shape unchanged). Browser: 12 of 12 passed locally; the daily test now
+  checks the shared text names the same medal as the finish card.
+- Not verified: how the medal emoji looks in each chat app, or whether more friends click. Needs a human.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-11-29
 
 **Implemented**

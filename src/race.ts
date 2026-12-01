@@ -190,9 +190,11 @@ export function dailyRoute(key: string = dayKey()): Route {
  * Text for sharing a race result: a daily's time, or a ghost to race on any route. Plain text only; `url` is omitted in builds that may not
  * link to other sites, so the message still makes sense on its own.
  */
-export function raceShareText(routeName: string, time: string, url = '', withGhost = false): string {
+export function raceShareText(routeName: string, time: string, url = '', withGhost = false, medal: Medal | null = null): string {
   const dare = withGhost ? 'Race my ghost on the same route. Can you beat it?' : 'Same route for everyone today. Can you beat it?';
-  const text = `CityWalk ${routeName}: I raced it in ${time}. ${dare}`;
+  // the medal this run earned, if any, so a friend sees what to aim for ("🥇 Gold medal")
+  const won = medal ? ` (${MEDAL_ICON[medal]} ${MEDAL_NAME[medal]} medal)` : '';
+  const text = `CityWalk ${routeName}: I raced it in ${time}${won}. ${dare}`;
   return url ? `${text} ${url}` : text;
 }
 
@@ -230,6 +232,7 @@ export function targetResult(who: string, mine: number, theirs: number): string 
 export type Medal = 'gold' | 'silver' | 'bronze';
 const TIERS: Medal[] = ['gold', 'silver', 'bronze'];
 const MEDAL_NAME: Record<Medal, string> = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' };
+const MEDAL_ICON: Record<Medal, string> = { gold: '🥇', silver: '🥈', bronze: '🥉' };
 
 /** Metres of straight-line legs a route asks for: start to each stop in turn, minus each stop's radius. */
 export function routeLength(route: Route): number {

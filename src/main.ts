@@ -169,7 +169,8 @@ const race = new Race(
       const url = shareUrl();
       const code = url && run ? encodeChallenge(daily ? routeId.slice('daily-'.length) : routeId, run) : null;
       // a daily can be shared as a bare time; a fixed route only as a ghost to race
-      const share = daily || code ? raceShareText(name, formatTime(t), code ? `${url}#c=${code}` : url, !!code) : '';
+      const won = race.route ? medalFor(race.route, t) : null;
+      const share = daily || code ? raceShareText(name, formatTime(t), code ? `${url}#c=${code}` : url, !!code, won) : '';
       const vs =
         rival && rival.route.id === routeId
           ? rivalLine(t, rival.ghost.time)
@@ -177,7 +178,7 @@ const race = new Race(
             ? targetResult(roomTarget.who, t, roomTarget.t)
             : '';
       const medal = race.route ? medalLine(race.route, t, prevBest) : '';
-      const tier = race.route ? (medalFor(race.route, t) ?? '') : '';
+      const tier = won ?? '';
       const upgraded = !!race.route && medalUpgrade(race.route, prevBest, t) !== null;
       ui.raceFinished(name, formatTime(t), bestLine(t, prevBest), isNew, share, !!code, vs, medal, tier, upgraded);
       refreshDailyBadge();
