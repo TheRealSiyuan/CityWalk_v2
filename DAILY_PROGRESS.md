@@ -17,6 +17,8 @@ Verified work only. Newest first.
   test checks the tally on a fresh device and after a gold on Westminster Dash. Looked at
   `screenshots/route-list.png` and the new `screenshots/route-list-medals.png` on a 390×844 phone:
   one line, readable, no overlap.
+- GitHub Actions run 46820415188 (commit b4d2565): build, e2e and deploy all succeeded on the first
+  attempt. Live.
 - Not verified: whether players notice it or chase the missing medals. Needs a human.
 
 **Money earned:** £0 (not yet published on a paying channel).
