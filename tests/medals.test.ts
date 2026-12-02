@@ -3,7 +3,7 @@ import { CONFIG } from '../src/config';
 import { Player } from '../src/player/controller';
 import { buildWorld } from '../src/world/city';
 import { LANDMARKS } from '../src/world/data';
-import { ROUTES, Race, dailyRoute, formatTime, medalFor, medalLine, medalPace, medalTimes, medalUpgrade, routeGoal, routeLength } from '../src/race';
+import { ROUTES, Race, dailyRoute, formatTime, medalFor, medalLine, medalPace, medalTally, medalTimes, medalUpgrade, routeGoal, routeLength } from '../src/race';
 
 const westminster = ROUTES.find((r) => r.id === 'westminster')!;
 
@@ -110,5 +110,26 @@ describe('routeGoal (route list)', () => {
     expect(medalLine(westminster, m.gold, null)).toBe('New gold medal!');
     expect(medalLine(westminster, m.silver - 0.5, m.silver)).toBe(`Silver medal · Gold: ${formatTime(m.gold)}`);
     expect(medalLine(westminster, m.bronze + 10, m.bronze)).toBe(`No medal yet · Bronze: ${formatTime(m.bronze)}`);
+  });
+});
+
+describe('medal tally', () => {
+  const routes = [...ROUTES];
+  const at = (times: Record<string, number | null>) => (id: string) => times[id] ?? null;
+  it('reads "no medals yet" before any medal, even with slow times on record', () => {
+    expect(medalTally(routes, () => null)).toBe('No medals yet · 3 routes to race');
+    expect(medalTally(routes, at({ westminster: medalTimes(westminster).bronze + 5 }))).toBe('No medals yet · 3 routes to race');
+    expect(medalTally([westminster], () => null)).toBe('No medals yet · 1 route to race');
+  });
+  it('counts each route once by its best medal', () => {
+    const [w, r, c] = ROUTES;
+    const times = { [w.id]: medalTimes(w).gold, [r.id]: medalTimes(r).bronze, [c.id]: null };
+    expect(medalTally(routes, at(times))).toBe('Your medals: 🥇 1 · 🥈 0 · 🥉 1 · 2 of 3 routes');
+    times[c.id] = medalTimes(c).silver;
+    expect(medalTally(routes, at(times))).toBe('Your medals: 🥇 1 · 🥈 1 · 🥉 1 · 3 of 3 routes');
+  });
+  it('celebrates gold on every route', () => {
+    const times = Object.fromEntries(ROUTES.map((r) => [r.id, medalTimes(r).gold]));
+    expect(medalTally(routes, at(times))).toBe('🥇 Gold on all 3 routes!');
   });
 });

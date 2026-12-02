@@ -308,3 +308,23 @@ export function medalPace(times: Record<Medal, number>, time: number): { tier: M
   const tier = TIERS.find((t) => time <= times[t]) ?? 'bronze';
   return { tier, text: `${MEDAL_NAME[tier]} ${formatTime(times[tier])}`, passed: time > times[tier] };
 }
+
+/**
+ * One line summing up the medals held across the listed routes, for the top of the route list:
+ * "No medals yet · 4 routes to race", "Your medals: 🥇 1 · 🥈 0 · 🥉 2 · 3 of 4 routes",
+ * or "🥇 Gold on all 4 routes!". Counts each route's best medal once.
+ */
+export function medalTally(routes: Route[], best: (id: string) => number | null): string {
+  const n: Record<Medal, number> = { gold: 0, silver: 0, bronze: 0 };
+  for (const r of routes) {
+    const b = best(r.id);
+    const m = b === null ? null : medalFor(r, b);
+    if (m) n[m]++;
+  }
+  const held = n.gold + n.silver + n.bronze;
+  const total = routes.length;
+  if (held === 0) return `No medals yet · ${total} route${total === 1 ? '' : 's'} to race`;
+  if (n.gold === total) return `${MEDAL_ICON.gold} Gold on all ${total} routes!`;
+  const counts = TIERS.map((t) => `${MEDAL_ICON[t]} ${n[t]}`).join(' · ');
+  return `Your medals: ${counts} · ${held} of ${total} routes`;
+}

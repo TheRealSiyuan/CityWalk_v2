@@ -311,6 +311,8 @@ test('race: pick a route, count down, take every checkpoint, finish and keep a p
   await page.locator('#tut-skip').tap();
   await page.locator('#race-btn').tap();
   await expect(page.locator('#race-panel')).toBeVisible();
+  // the tally above the list sums up medals held: none yet on a fresh device (daily + 3 fixed routes)
+  await expect(page.locator('#medal-tally')).toHaveText('No medals yet · 4 routes to race');
   // every unraced route names its gold target, under the "New" label, inside the card
   const wmGoal = page.locator('#routes button', { hasText: 'Westminster Dash' }).locator('.goal');
   await expect(wmGoal).toHaveText(/^Gold \d+:\d\d\.\d$/);
@@ -376,6 +378,8 @@ test('race: pick a route, count down, take every checkpoint, finish and keep a p
   await expect(page.locator('#routes button', { hasText: 'City Sprint' }).locator('.pb')).not.toHaveClass(/medal/); // not raced yet
   await expect(page.locator('#routes button', { hasText: 'Westminster Dash' }).locator('.goal')).toHaveCount(0); // gold held: nothing to chase
   await expect(page.locator('#routes button', { hasText: 'City Sprint' }).locator('.goal')).toHaveText(/^Gold /);
+  await expect(page.locator('#medal-tally')).toHaveText('Your medals: 🥇 1 · 🥈 0 · 🥉 0 · 1 of 4 routes');
+  await page.screenshot({ path: 'screenshots/route-list-medals.png' });
 
   // the best run was saved as a ghost; racing again replays it alongside you
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('citywalk.ghost.westminster') ?? 'null'));

@@ -2,6 +2,27 @@
 
 Verified work only. Newest first.
 
+## 2026-12-02
+
+**Implemented**
+- **Medal tally on the race list.** The top of "Landmark races" now sums up your medals across
+  the listed routes (today's daily plus the three fixed routes): "No medals yet · 4 routes to race",
+  then "Your medals: 🥇 1 · 🥈 0 · 🥉 0 · 1 of 4 routes", and "🥇 Gold on all 4 routes!" once every
+  route has gold. Each route counts once, by its best medal. It is worked out from saved best times,
+  so nothing new is stored. Today's daily counts only today (a new daily starts without a medal).
+
+**Verified**
+- Build: 0 TS errors. Unit: 135 passed (3 new in `tests/medals.test.ts`: no medals, slow times,
+  one route, mixed tiers counted once each, all gold). Browser: 12 of 12 passed locally; the race
+  test checks the tally on a fresh device and after a gold on Westminster Dash. Looked at
+  `screenshots/route-list.png` and the new `screenshots/route-list-medals.png` on a 390×844 phone:
+  one line, readable, no overlap.
+- Not verified: whether players notice it or chase the missing medals. Needs a human.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-01
 
 **Implemented**

@@ -12,7 +12,7 @@ import { LANDMARKS, SPAWN, type Landmark } from './world/data';
 import { challengeFromHash, decodeChallenge, encodeChallenge, rivalLine, type Challenge } from './challenge';
 import { GhostRecorder, decodeGhost, encodeGhost, ghostPose, liveDelta, splitDelta, type Ghost, type GhostPose } from './ghost';
 import { lookScale } from './settings';
-import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTimes, raceShareText, roomResultText, routeById, routeGoal, targetResult, targetText, type Route } from './race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTally, medalTimes, raceShareText, roomResultText, routeById, routeGoal, targetResult, targetText, type Route } from './race';
 import { WATER_Y, groundHeight } from './world/river';
 import { parsePortal, portalRules } from './portal';
 import { AimLine } from './render/aimline';
@@ -258,7 +258,7 @@ const openRaces = () => {
   }, (id) => {
     const r = routes.find((q) => q.id === id);
     return r ? routeGoal(r, race.bestFor(id)) : null;
-  });
+  }, medalTally(routes, (id) => race.bestFor(id)));
 };
 document.getElementById('race-btn')!.addEventListener('click', openRaces);
 document.getElementById('race-close')!.addEventListener('click', () => ui.hideRoutes());

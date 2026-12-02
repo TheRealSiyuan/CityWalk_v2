@@ -274,7 +274,10 @@ export class UI {
   }
 
   // --- races ------------------------------------------------------------------
-  showRoutes(routes: { id: string; name: string; stops: string[] }[], best: (id: string) => string | null, pick: (id: string) => void, medal: (id: string) => string | null = () => null, goal: (id: string) => { tier: string; text: string } | null = () => null): void {
+  showRoutes(routes: { id: string; name: string; stops: string[] }[], best: (id: string) => string | null, pick: (id: string) => void, medal: (id: string) => string | null = () => null, goal: (id: string) => { tier: string; text: string } | null = () => null, tally = ''): void {
+    const t = $('medal-tally');
+    t.hidden = !tally;
+    t.textContent = tally;
     const ol = $('routes');
     ol.textContent = '';
     for (const r of routes) {
