@@ -2,6 +2,33 @@
 
 Verified work only. Newest first.
 
+## 2026-12-03
+
+**Implemented**
+- **Fixed a browser-test flake that blocked a deploy.** Yesterday's docs commit (run 46821330072)
+  failed CI: the desktop test's race never finished, so the deploy was skipped. That run was not
+  reported yesterday. The live game was not affected; it still serves b4d2565, which deployed in
+  run 46820415188. Cause: the race tests teleport onto each stop and then waited a fixed 300–400 ms.
+  On a slow CI machine, one frame can take longer than that, so the next teleport moved the player
+  away before the stop was counted. The game logic was fine: any frame inside a stop's radius
+  counts it. Every race loop in `e2e/game.spec.ts` (11 places) now uses an `arrive()` helper that
+  teleports and then waits until the game has counted the stop (up to 10 s). Nothing was weakened:
+  each stop must still be counted, and every check after it is unchanged.
+- Also measured, not shipped: a bot that holds Swing and steers straight at each stop, run over
+  all 31 December dailies. It finishes 18 of 31. It gets stuck against buildings on the other 13,
+  in different places each time, so no single stop is unreachable. On 28 Dec it earned **gold**
+  (19.5 m/s vs the 18 m/s gold target), so gold may be too easy on some open dailies. I left the
+  targets alone: changing them needs times from real players.
+
+**Verified**
+- Build: 0 TS errors. Unit: 135 passed. Browser: 12 of 12 passed locally.
+- GitHub Actions: see the result below.
+- Not verified: that the flake is gone on CI over several runs. Keep watching.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-02
 
 **Implemented**

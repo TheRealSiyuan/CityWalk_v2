@@ -32,6 +32,7 @@ anywhere except the existing GitHub Pages site.
   `vite.config.ts` (`PUBLIC_URL`); change it there if the game moves.
 - Race medal targets (2026-11-23) are set from straight-line route length and bot runs, not from
   human play; some dailies route around buildings or the river and may be harder than others.
+  On 2026-12-03 a bot that holds Swing and steers straight at each stop earned gold on the 28 Dec daily.
 - Frame rate on real phones is unmeasured (tests use software rendering). Players can now see it
   in-game: journal → "Frame rate: shown".
 - A friend who connects just as the game re-joins the room (it does so while you are alone) can

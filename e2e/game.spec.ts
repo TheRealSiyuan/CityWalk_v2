@@ -35,6 +35,22 @@ const player = (page: Page) => page.evaluate(() => window.__citywalk.player);
  * timer: the overlay hides in between and tap() waits for the test limit (CI 2026-11-17).
  * Taps if it is there, tolerates it vanishing, then requires it gone.
  */
+/**
+ * Teleport onto a race stop and wait until the game has counted it. A fixed pause was not enough:
+ * on a slow CI machine a frame can take longer than the pause, the next teleport moves the player
+ * away first, and the stop is never counted (run 46821330072).
+ */
+async function arrive(page: Page, x: number, z: number): Promise<void> {
+  const before = (await page.evaluate(() => window.__citywalk.race)).next;
+  await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
+  await expect
+    .poll(async () => {
+      const r = await page.evaluate(() => window.__citywalk.race);
+      return r.next > before || r.state === 'finished';
+    }, { timeout: 10_000, intervals: [50, 100, 200] })
+    .toBe(true);
+}
+
 async function dismissIfShown(page: Page, overlay: string, button: string): Promise<void> {
   if (await page.locator(overlay).isVisible()) await page.locator(button).tap({ timeout: 3000 }).catch(() => {});
   await expect(page.locator(overlay)).toBeHidden();
@@ -258,8 +274,7 @@ test('multiplayer: two browsers on the same room link see each other move', asyn
   await a.locator('#routes button', { hasText: 'Westminster Dash' }).tap();
   await expect.poll(async () => (await a.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
   for (const [x, z] of (await a.evaluate(() => window.__citywalk.race)).stops) {
-    await a.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await a.waitForTimeout(400);
+    await arrive(a, x, z);
   }
   await expect(a.locator('#race-done')).toBeVisible();
   await expect.poll(async () => (await b.evaluate(() => window.__citywalk.roomResults)).length, { timeout: 5000 }).toBe(1);
@@ -285,8 +300,7 @@ test('multiplayer: two browsers on the same room link see each other move', asyn
   expect((await b.evaluate(() => window.__citywalk.race)).target?.route).toBe('westminster');
   await expect.poll(async () => (await b.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
   for (const [x, z] of (await b.evaluate(() => window.__citywalk.race)).stops) {
-    await b.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await b.waitForTimeout(400);
+    await arrive(b, x, z);
   }
   await expect(b.locator('#race-done')).toBeVisible();
   await expect(b.locator('#done-rival')).toBeVisible();
@@ -352,8 +366,7 @@ test('race: pick a route, count down, take every checkpoint, finish and keep a p
   const route = ['bigben', 'abbey', 'palace', 'trafalgar'];
   const where: Record<string, [number, number]> = { bigben: [-311, 222], abbey: [-372, 270], palace: [-610, 208], trafalgar: [-380, 40] };
   for (const id of route) {
-    await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), where[id]);
-    await page.waitForTimeout(400);
+    await arrive(page, ...where[id]);
     // landmarks found mid-race keep their fact card back so it cannot cover the race clock
     await expect(page.locator('#card')).not.toHaveClass(/\bon\b/);
   }
@@ -433,8 +446,7 @@ test('daily challenge: listed first, starts a 4-stop route for today', async ({ 
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
   const stops = (await page.evaluate(() => window.__citywalk.race)).stops;
   for (const [x, z] of stops) {
-    await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await page.waitForTimeout(400);
+    await arrive(page, x, z);
     // landmarks found mid-race keep their fact card back so it cannot cover the race clock
     await expect(page.locator('#card')).not.toHaveClass(/\bon\b/);
   }
@@ -466,8 +478,7 @@ test('daily challenge: listed first, starts a 4-stop route for today', async ({ 
   await page.locator('#routes li').first().locator('button').tap();
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
   for (const [x, z] of stops) {
-    await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await page.waitForTimeout(400);
+    await arrive(page, x, z);
   }
   await expect(page.locator('#race-done')).toBeVisible();
   await expect(page.locator('#done-best')).toHaveText(
@@ -579,8 +590,7 @@ test('challenge link: a finished daily shares a ghost a friend can race, old and
   const stops = (await page.evaluate(() => window.__citywalk.race)).stops;
   for (const [x, z] of stops) {
     await page.waitForTimeout(500);
-    await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await page.waitForTimeout(300);
+    await arrive(page, x, z);
   }
   await expect(page.locator('#done-share')).toHaveText('Challenge a friend');
   await expect(page.locator('#done-rival')).toBeHidden(); // nobody to compare with
@@ -623,8 +633,7 @@ test('challenge link: a finished daily shares a ghost a friend can race, old and
   expect(friend.url()).not.toContain('#c='); // accepted: a reload won't offer it again
   await friend.screenshot({ path: 'screenshots/challenge-race.png' });
   for (const [x, z] of stops) {
-    await friend.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await friend.waitForTimeout(300);
+    await arrive(friend, x, z);
   }
   await expect(friend.locator('#done-rival')).toHaveText(/friend/);
   await friend.screenshot({ path: 'screenshots/challenge-result.png' });
@@ -659,8 +668,7 @@ test('challenge link: a finished daily shares a ghost a friend can race, old and
   await expect.poll(async () => (await friend.evaluate(() => window.__citywalk.ghost)).rope, { timeout: 8000, intervals: [100] }).toBe(true);
   await expect.poll(async () => (await friend.evaluate(() => window.__citywalk.ghost)).rope, { timeout: 8000, intervals: [100] }).toBe(false);
   for (const [x, z] of old.stops) {
-    await friend.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await friend.waitForTimeout(300);
+    await arrive(friend, x, z);
   }
   await expect(friend.locator('#race-done')).toBeVisible();
   const ghostKeys = await friend.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('citywalk.ghost.')));
@@ -687,8 +695,7 @@ test('challenge link: a fixed route shares a ghost, the friend races it on that 
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
   for (const [x, z] of (await page.evaluate(() => window.__citywalk.race)).stops) {
     await page.waitForTimeout(500);
-    await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await page.waitForTimeout(300);
+    await arrive(page, x, z);
   }
   await expect(page.locator('#done-share')).toHaveText('Challenge a friend');
   await page.evaluate(() => {
@@ -719,8 +726,7 @@ test('challenge link: a fixed route shares a ghost, the friend races it on that 
   expect(r.route).toBe('city');
   expect((await friend.evaluate(() => window.__citywalk.ghost)).loaded).toBe(true);
   for (const [x, z] of r.stops) {
-    await friend.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await friend.waitForTimeout(300);
+    await arrive(friend, x, z);
   }
   await expect(friend.locator('#race-done')).toBeVisible();
   await expect(friend.locator('#done-rival')).toHaveText(/friend/i);
@@ -771,8 +777,7 @@ test('desktop: no touch buttons, key hints shown, WASD and Space work', async ({
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state).toBe('countdown');
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
   for (const [x, z] of [[-311, 222], [-372, 270], [-610, 208], [-380, 40]]) {
-    await page.evaluate(([x, z]) => window.__citywalk.teleport(x, 0.5, z), [x, z]);
-    await page.waitForTimeout(400);
+    await arrive(page, x, z);
     // landmarks found mid-race keep their fact card back so it cannot cover the race clock
     await expect(page.locator('#card')).not.toHaveClass(/\bon\b/);
   }
