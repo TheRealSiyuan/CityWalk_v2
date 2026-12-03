@@ -22,7 +22,8 @@ Verified work only. Newest first.
 
 **Verified**
 - Build: 0 TS errors. Unit: 135 passed. Browser: 12 of 12 passed locally.
-- GitHub Actions: see the result below.
+- GitHub Actions run 47045674987 (commit e3f262b): build, e2e and deploy all succeeded on the first
+  attempt. Live.
 - Not verified: that the flake is gone on CI over several runs. Keep watching.
 
 **Money earned:** £0 (not yet published on a paying channel).
