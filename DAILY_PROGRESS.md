@@ -2,6 +2,27 @@
 
 Verified work only. Newest first.
 
+## 2026-12-04
+
+**Implemented**
+- **The daily card says when the next route arrives.** In "Landmark races", today's challenge tag
+  now ends with "· new route in 18h 12m" (or "12m", or "under 1m" in the last minute). The daily
+  changes at midnight UTC for everyone, so this is the same countdown on every device. It is
+  worked out when the list opens; nothing new is stored and nothing nags.
+
+**Verified**
+- Build: 0 TS errors. Unit: 137 passed (2 new in `tests/race.test.ts`: hours and minutes, exactly
+  midnight, minutes only, last minute, month/year rollover). Browser: 12 of 12 passed locally; the
+  daily test checks the countdown text. Looked at `screenshots/route-list.png` on a 390×844 phone:
+  the tag wraps to two lines, readable, no overlap.
+- GitHub Actions run 47276688759 (commit 24af7f0): build, e2e and deploy all succeeded on the first
+  attempt. Live.
+- Not verified: whether players notice it or come back for the next route. Needs a human.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-03
 
 **Implemented**
