@@ -134,6 +134,19 @@ export function dayKey(d: Date = new Date()): string {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * How long until the next daily route, e.g. "5h 12m", "12m" or "under 1m". The daily changes at
+ * midnight UTC for everyone, so this is the same countdown on every device.
+ */
+export function untilNextDaily(now: Date = new Date()): string {
+  const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+  const mins = Math.floor((next - now.getTime()) / 60000);
+  if (mins < 1) return 'under 1m';
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
 function seededRandom(key: string): () => number {
   let h = 2166136261;
   for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);

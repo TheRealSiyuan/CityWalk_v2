@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANDMARKS } from '../src/world/data';
 import { CONFIG } from '../src/config';
-import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, dayKey, formatTime, targetResult, targetText, type BestStore } from '../src/race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, dayKey, formatTime, targetResult, targetText, untilNextDaily, type BestStore } from '../src/race';
 
 const memStore = (): BestStore & { data: Record<string, number> } => {
   const data: Record<string, number> = {};
@@ -210,5 +210,18 @@ describe('finish card best line', () => {
     expect(bestLine(84.2, 83.4)).toBe('Your best: 1:23.4 · 0.8 s off');
     expect(bestLine(83.42, 83.4)).toBe('Your best: 1:23.4 · under 0.1 s off');
     expect(bestLine(83.4, 83.4)).toBe('Your best: 1:23.4 · matched it exactly');
+  });
+});
+
+describe('untilNextDaily', () => {
+  it('counts down to midnight UTC, when the daily changes', () => {
+    expect(untilNextDaily(new Date('2026-12-04T18:48:00Z'))).toBe('5h 12m');
+    expect(untilNextDaily(new Date('2026-12-04T00:00:00Z'))).toBe('24h 0m');
+    expect(untilNextDaily(new Date('2026-12-04T23:48:30Z'))).toBe('11m');
+    expect(untilNextDaily(new Date('2026-12-04T23:59:30Z'))).toBe('under 1m');
+  });
+  it('rolls over months and years', () => {
+    expect(untilNextDaily(new Date('2026-12-31T22:00:00Z'))).toBe('2h 0m');
+    expect(dayKey(new Date(Date.parse('2026-12-31T22:00:00Z') + 2 * 3600e3))).toBe('2027-01-01');
   });
 });

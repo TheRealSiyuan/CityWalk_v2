@@ -2,6 +2,7 @@ import { CONFIG } from './config';
 import { LANDMARKS, type Landmark } from './world/data';
 import { CardHold, cardKicker } from './cardhold';
 import { camSpeedLabel, fpsLabel, nextCamSpeed, parseSettings, type Settings } from './settings';
+import { untilNextDaily } from './race';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 
@@ -307,7 +308,7 @@ export class UI {
       if (r.id.startsWith('daily-')) {
         li.className = 'daily';
         const tag = document.createElement('em');
-        tag.textContent = 'Today’s challenge · same route for everyone';
+        tag.textContent = `Today’s challenge · same route for everyone · new route in ${untilNextDaily()}`;
         b.prepend(tag);
       }
       b.addEventListener('click', () => {

@@ -429,6 +429,7 @@ test('daily challenge: listed first, starts a 4-stop route for today', async ({ 
   const first = page.locator('#routes li').first();
   await expect(first).toHaveClass(/daily/);
   await expect(first).toContainText('Today’s challenge');
+  await expect(first).toContainText(/new route in (\d+h \d+m|\d+m|under 1m)/);
   await expect(first.locator('.pb')).toHaveText('New');
   await first.locator('button').tap();
   await expect(page.locator('#race-hud')).toBeVisible();
