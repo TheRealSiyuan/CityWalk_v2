@@ -9,7 +9,7 @@ const url = (room: string) => `/?room=${room}&relay=${encodeURIComponent(RELAY)}
 
 interface PlayerState { x: number; y: number; z: number; anim: number; roped: boolean; grounded: boolean; swings: number }
 interface PeerState { id: string; name: string; seen: boolean; x: number; y: number; z: number }
-type Debug = { ready: boolean; room: string; cam: { yaw: number; pitch: number }; player: PlayerState; peers: PeerState[]; race: { state: string; time: number; next: number; route: string | null; stops: [number, number][]; target: { route: string; who: string; t: number } | null }; ghost: { loaded: boolean; time: number | null; visible: boolean; rope: boolean; x: number; z: number }; aimLine: { visible: boolean; aim: boolean }; reticleAt: { x: number; y: number } | null; ropeHum: { gain: number; freq: number }; landings: { count: number; kind: string }; missHints: number; remoteCloses: number; net: { id: string; status: string; peers: string[]; log: string[] }; roomResults: string[]; dropPeers(): void; teleport(x: number, y: number, z: number): void };
+type Debug = { ready: boolean; room: string; cam: { yaw: number; pitch: number }; player: PlayerState; peers: PeerState[]; race: { state: string; time: number; next: number; route: string | null; stops: [number, number][]; target: { route: string; who: string; t: number } | null }; ghost: { loaded: boolean; time: number | null; visible: boolean; rope: boolean; x: number; z: number }; aimLine: { visible: boolean; aim: boolean }; reticleAt: { x: number; y: number } | null; ropeHum: { gain: number; freq: number }; landings: { count: number; kind: string }; missHints: number; remoteCloses: number; net: { id: string; status: string; peers: string[]; log: string[] }; roomResults: string[]; dropPeers(): void; teleport(x: number, y: number, z: number): void; pause(on: boolean): void; advance(dt: number): void };
 declare global {
   interface Window { __citywalk: Debug }
 }
@@ -393,6 +393,37 @@ test('race: pick a route, count down, take every checkpoint, finish and keep a p
   await expect(page.locator('#routes button', { hasText: 'City Sprint' }).locator('.goal')).toHaveText(/^Gold /);
   await expect(page.locator('#medal-tally')).toHaveText('Your medals: 🥇 1 · 🥈 0 · 🥉 0 · 1 of 4 routes');
   await page.screenshot({ path: 'screenshots/route-list-medals.png' });
+
+  // a run that just misses gold says how much faster gold needed. Game time is stepped with the
+  // game paused, so the run does not take 35 real seconds.
+  await page.locator('#routes button', { hasText: 'Westminster Dash' }).tap();
+  await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
+  const goldText = (await page.locator('#race-medal').textContent()) ?? '';
+  const [, gm, gs] = goldText.match(/^Gold (\d+):(\d\d\.\d)$/) ?? [];
+  const gold = Number(gm) * 60 + Number(gs);
+  expect(gold).toBeGreaterThan(5);
+  await page.evaluate((until) => {
+    const cw = window.__citywalk;
+    cw.pause(true);
+    while (cw.race.time < until) cw.advance(0.1);
+    cw.pause(false);
+  }, gold + 1.5);
+  for (const id of route) await arrive(page, ...where[id]);
+  await expect(page.locator('#race-done')).toBeVisible();
+  await expect(page.locator('#done-medal')).toHaveText(new RegExp(`^Silver medal · Gold: ${goldText.slice(5).replace('.', '\\.')} · \\d+\\.\\d s faster$`));
+  await expect(page.locator('#done-medal')).toHaveClass('silver'); // gold is still held: not a new medal
+  const gapS = Number((await page.locator('#done-medal').textContent())!.match(/(\d+\.\d) s faster/)![1]);
+  expect(gapS).toBeGreaterThanOrEqual(1.5);
+  expect(gapS).toBeLessThanOrEqual(10);
+  {
+    const card = (await page.locator('#race-done').boundingBox())!;
+    const line = (await page.locator('#done-medal').boundingBox())!;
+    expect(line.x).toBeGreaterThanOrEqual(card.x);
+    expect(line.x + line.width).toBeLessThanOrEqual(card.x + card.width);
+  }
+  await page.screenshot({ path: 'screenshots/race-finish-near-miss.png' });
+  await page.locator('#done-routes').tap();
+  await expect(page.locator('#medal-tally')).toHaveText('Your medals: 🥇 1 · 🥈 0 · 🥉 0 · 1 of 4 routes'); // best medal kept
 
   // the best run was saved as a ghost; racing again replays it alongside you
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('citywalk.ghost.westminster') ?? 'null'));

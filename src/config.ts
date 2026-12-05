@@ -105,6 +105,10 @@ export const CONFIG = {
     silver: 12,
     bronze: 7,
   },
+  // The finish card says how much faster the next medal needed ("Gold: 0:35.0 · 1.4 s faster"),
+  // but only when the run came this close (seconds), so a near miss reads as reachable and a
+  // far-off target does not become a discouraging number.
+  medalNearMiss: 10,
 
   // The 3-2-1 countdown runs on real seconds, not game time (frames are capped at 0.1 s of game
   // time), so a slow phone or a frame-rate dip does not stretch it. Nothing moves during it.

@@ -2,6 +2,30 @@
 
 Verified work only. Newest first.
 
+## 2026-12-05
+
+**Implemented**
+- **A near miss on the finish card says how much faster the next medal needed.** A run that missed
+  the next medal by 10 s or less now reads "Silver medal · Gold: 0:35.0 · 1.9 s faster" (also
+  "No medal yet · Bronze: … · 3.1 s faster"). The gap is rounded up to a tenth, so it never
+  understates what is needed. Further-off targets keep the old line, so a 40 s gap is not shown.
+  The 10 s limit is `medalNearMiss` in `src/config.ts`. Nothing new is stored.
+
+**Verified**
+- Build: 0 TS errors. Unit: 138 passed (1 new in `tests/medals.test.ts`: rounding, 0.1 s floor,
+  the 10 s edge, a new medal plus a near miss, no medal, gold; one existing check updated because
+  its time sits exactly on the 10 s edge and now shows the gap). Browser: 12 of 12 passed locally;
+  the race test now also runs Westminster Dash just over the gold target (game time stepped while
+  paused) and checks the line, that it stays inside the card, and that the held gold is kept.
+  Looked at the new `screenshots/race-finish-near-miss.png` on a 390×844 phone: one line, fits,
+  but with little room to spare (a 10.0 s gap may wrap to two lines).
+- Deploy: see below.
+- Not verified: whether a near miss makes players race again. Needs a human.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-04
 
 **Implemented**

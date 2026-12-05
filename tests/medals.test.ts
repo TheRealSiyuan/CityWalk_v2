@@ -37,7 +37,25 @@ describe('race medals', () => {
     expect(medalLine(westminster, 1)).toBe('Gold medal!');
     expect(medalLine(westminster, m.silver)).toBe(`Silver medal · Gold: ${formatTime(m.gold)}`);
     expect(medalLine(westminster, m.bronze)).toBe(`Bronze medal · Silver: ${formatTime(m.silver)}`);
-    expect(medalLine(westminster, m.bronze + 10)).toBe(`No medal yet · Bronze: ${formatTime(m.bronze)}`);
+    expect(medalLine(westminster, m.bronze + 30)).toBe(`No medal yet · Bronze: ${formatTime(m.bronze)}`);
+  });
+
+  it('a near miss says how much faster the next medal needed, rounded up, never far-off gaps', () => {
+    const m = medalTimes(westminster);
+    const near = CONFIG.medalNearMiss;
+    // just missed gold: silver held, gap rounded up to a tenth
+    expect(medalLine(westminster, m.gold + 1.32)).toBe(`Silver medal · Gold: ${formatTime(m.gold)} · 1.4 s faster`);
+    expect(medalLine(westminster, m.gold + 0.01)).toBe(`Silver medal · Gold: ${formatTime(m.gold)} · 0.1 s faster`);
+    expect(medalLine(westminster, m.gold + 2)).toBe(`Silver medal · Gold: ${formatTime(m.gold)} · 2.0 s faster`);
+    // exactly at the edge still shows; just past it does not
+    expect(medalLine(westminster, m.gold + near)).toContain(`· ${near.toFixed(1)} s faster`);
+    expect(medalLine(westminster, m.gold + near + 0.5)).not.toContain('faster');
+    // a new medal that missed the next one narrowly says both
+    expect(medalLine(westminster, m.silver + 0.6, m.bronze + 3)).toBe(`New bronze medal! · Silver: ${formatTime(m.silver)} · 0.6 s faster`);
+    // no medal, close to bronze
+    expect(medalLine(westminster, m.bronze + 3.05)).toBe(`No medal yet · Bronze: ${formatTime(m.bronze)} · 3.1 s faster`);
+    // gold has nothing left to chase
+    expect(medalLine(westminster, m.gold)).toBe('Gold medal!');
   });
 
   it('a bot that only holds Swing and steers at the next stop earns a medal, but not gold', () => {
@@ -109,7 +127,7 @@ describe('routeGoal (route list)', () => {
     expect(medalLine(westminster, m.gold, m.silver)).toBe('New gold medal!');
     expect(medalLine(westminster, m.gold, null)).toBe('New gold medal!');
     expect(medalLine(westminster, m.silver - 0.5, m.silver)).toBe(`Silver medal · Gold: ${formatTime(m.gold)}`);
-    expect(medalLine(westminster, m.bronze + 10, m.bronze)).toBe(`No medal yet · Bronze: ${formatTime(m.bronze)}`);
+    expect(medalLine(westminster, m.bronze + 10, m.bronze)).toBe(`No medal yet · Bronze: ${formatTime(m.bronze)} · 10.0 s faster`);
   });
 });
 

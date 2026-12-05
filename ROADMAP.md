@@ -27,6 +27,7 @@ Ordered by impact on getting real players and the first revenue.
    2026-12-02: new flake (run 46821330072, deploy skipped): race tests used a fixed pause after each
    teleport, too short for a slow CI frame. 2026-12-03: tests now wait until each stop is counted. Watch CI.
    2026-12-04: CI green on both runs since (47045674987, 47046512436). Keep watching.
+   2026-12-05: still green (47276688759, 47277361739).
 1. **Owner playtest on phone + desktop**, fix anything it surfaces. Turn on journal → "Frame rate:
    shown" (added 2026-11-20) and note the fps number in busy spots (Westminster, the City) so the
    quality presets can be tuned from real data.
@@ -49,7 +50,7 @@ Ordered by impact on getting real players and the first revenue.
    during a race or under the finish card now save at once but hold their fact card until you are
    back in free roam; the latest find shows, with "+N more on that run". Needs a look on a phone.
 9. **Race medals** (done 2026-11-23; live "Gold 0:35.0" chip in the HUD done 2026-11-24): gold/silver/bronze targets from route length, on the finish
-   card and route list (the list names the next medal to chase, done 2026-11-26). Finish card says "New silver medal!" on an upgrade (done 2026-11-28). Finish card says how far off or ahead of your old best you were (done 2026-11-29). Shared race messages name the medal earned (done 2026-12-01). Medal tally at the top of the race list (done 2026-12-02). A steer-straight bot earned gold on the 28 Dec daily (2026-12-03 probe), so gold may be too easy on open dailies. Needs a human check that gold is hard but reachable; tune `medals` in
+   card and route list (the list names the next medal to chase, done 2026-11-26). Finish card says "New silver medal!" on an upgrade (done 2026-11-28). Finish card says how far off or ahead of your old best you were (done 2026-11-29). Shared race messages name the medal earned (done 2026-12-01). Medal tally at the top of the race list (done 2026-12-02). Finish card says how much faster the next medal needed on a near miss (done 2026-12-05). A steer-straight bot earned gold on the 28 Dec daily (2026-12-03 probe), so gold may be too easy on open dailies. Needs a human check that gold is hard but reachable; tune `medals` in
    `src/config.ts`.
 
 ## Next

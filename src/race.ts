@@ -288,7 +288,9 @@ export function medalUpgrade(route: Route, prevBest: number | null, time: number
 
 /**
  * The finish-card line: the medal earned and the next target to chase. With `prevBest` (the best
- * time before this run) a medal better than any held before reads "New silver medal!".
+ * time before this run) a medal better than any held before reads "New silver medal!". A run that
+ * missed the next medal by at most `CONFIG.medalNearMiss` seconds also says by how much
+ * ("Gold: 0:35.0 · 1.4 s faster").
  */
 export function medalLine(route: Route, time: number, prevBest?: number | null): string {
   const m = medalTimes(route);
@@ -297,8 +299,18 @@ export function medalLine(route: Route, time: number, prevBest?: number | null):
   const name = got ? (isNew ? `New ${got} medal!` : `${MEDAL_NAME[got]} medal`) : '';
   if (got === 'gold') return isNew ? name : 'Gold medal!';
   const next: Medal = got === 'silver' ? 'gold' : got === 'bronze' ? 'silver' : 'bronze';
-  const chase = `${MEDAL_NAME[next]}: ${formatTime(m[next])}`;
+  const gap = time - m[next];
+  const near = gap > 0 && gap <= CONFIG.medalNearMiss ? ` · ${medalGapText(gap)} faster` : '';
+  const chase = `${MEDAL_NAME[next]}: ${formatTime(m[next])}${near}`;
   return got ? `${name} · ${chase}` : `No medal yet · ${chase}`;
+}
+
+/**
+ * How much faster a run needed to be, rounded up to a tenth of a second so it never understates
+ * the gap ("1.4 s"); anything under a tenth reads "0.1 s".
+ */
+export function medalGapText(gap: number): string {
+  return `${Math.max(0.1, Math.ceil(gap * 10 - 1e-6) / 10).toFixed(1)} s`;
 }
 
 /**
