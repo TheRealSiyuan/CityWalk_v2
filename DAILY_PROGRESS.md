@@ -19,7 +19,8 @@ Verified work only. Newest first.
   paused) and checks the line, that it stays inside the card, and that the held gold is kept.
   Looked at the new `screenshots/race-finish-near-miss.png` on a 390×844 phone: one line, fits,
   but with little room to spare (a 10.0 s gap may wrap to two lines).
-- Deploy: see below.
+- GitHub Actions run 47485984315 (commit e6053cc): build, e2e and deploy all succeeded on the first
+  attempt. Live.
 - Not verified: whether a near miss makes players race again. Needs a human.
 
 **Money earned:** £0 (not yet published on a paying channel).
