@@ -16,7 +16,7 @@ Verified work only. Newest first.
   passed locally (new test: the page links the manifest, the manifest and every icon load as PNG).
 - Not verified: how it looks or behaves after "Add to Home Screen" on a real Android or iPhone
   (icon crop, fullscreen, status bar). Needs a human. No offline mode was added.
-- GitHub Actions result: see the next entry if not recorded below.
+- GitHub Actions run 47615135748 (install commit): build, e2e and deploy all succeeded on the first attempt. Live.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
