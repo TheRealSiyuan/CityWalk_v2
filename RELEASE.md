@@ -27,6 +27,8 @@ anywhere except the existing GitHub Pages site.
 
 ## Known issues (v0.9.0)
 
+- Home-screen install (2026-12-06) is checked in the build and test browser only; icon crop and fullscreen on real phones not seen. No offline mode.
+
 - Link-preview card (2026-11-21) is checked in the build and the test browser only; how each
   chat app renders it has not been seen. Its address is fixed to the GitHub Pages URL in
   `vite.config.ts` (`PUBLIC_URL`); change it there if the game moves.

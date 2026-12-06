@@ -27,7 +27,7 @@ Ordered by impact on getting real players and the first revenue.
    2026-12-02: new flake (run 46821330072, deploy skipped): race tests used a fixed pause after each
    teleport, too short for a slow CI frame. 2026-12-03: tests now wait until each stop is counted. Watch CI.
    2026-12-04: CI green on both runs since (47045674987, 47046512436). Keep watching.
-   2026-12-05: still green (47276688759, 47277361739).
+   2026-12-05: still green (47276688759, 47277361739, 47485984315, 47486496267).
 1. **Owner playtest on phone + desktop**, fix anything it surfaces. Turn on journal → "Frame rate:
    shown" (added 2026-11-20) and note the fps number in busy spots (Westminster, the City) so the
    quality presets can be tuned from real data.
@@ -54,6 +54,8 @@ Ordered by impact on getting real players and the first revenue.
    `src/config.ts`.
 
 ## Next
+
+- Home-screen install (done 2026-12-06): manifest + icons on the public build; check the icon and fullscreen on a real phone.
 
 - Multiplayer race: everyone in a room races the same route. First slice done 2026-11-12:
   friends in a room see a toast with each other's race times. Second slice done 2026-11-13: a

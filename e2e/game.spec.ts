@@ -893,3 +893,19 @@ test('link preview: the public build carries share-card tags and serves the prev
   expect(img.headers()['content-type']).toContain('image/jpeg');
   expect((await img.body()).length).toBeGreaterThan(20_000);
 });
+
+test('install: the public build serves a manifest and icons that load', async ({ page, request }) => {
+  await page.goto('/');
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  expect(href).toBe('manifest.webmanifest');
+  const res = await request.get('/manifest.webmanifest');
+  expect(res.ok()).toBe(true);
+  const m = await res.json();
+  expect(m.display).toBe('fullscreen');
+  for (const icon of m.icons) {
+    const r = await request.get('/' + icon.src);
+    expect(r.ok(), icon.src).toBe(true);
+    expect(r.headers()['content-type']).toContain('image/png');
+  }
+  expect((await request.get('/apple-touch-icon.png')).ok()).toBe(true);
+});

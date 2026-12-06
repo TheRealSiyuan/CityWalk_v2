@@ -2,6 +2,26 @@
 
 Verified work only. Newest first.
 
+## 2026-12-06
+
+**Implemented**
+- **The public web build can be added to a phone's home screen as an app.** New web app manifest
+  (`src/manifest.ts`, emitted by `vite.config.ts`) plus icons in `marketing/icons/` (made by
+  `tools/make-icons.mjs`; same tower-and-sun mark as the tab icon). Fullscreen, "CityWalk" name,
+  cream background. Public build only: the itch.io and CrazyGames zips are unchanged (checked:
+  no manifest in either, CrazyGames scan still "no external links").
+
+**Verified**
+- Build: 0 TS errors. Unit: 141 passed (3 new in `tests/manifest.test.ts`). Browser: 13 of 13
+  passed locally (new test: the page links the manifest, the manifest and every icon load as PNG).
+- Not verified: how it looks or behaves after "Add to Home Screen" on a real Android or iPhone
+  (icon crop, fullscreen, status bar). Needs a human. No offline mode was added.
+- GitHub Actions result: see the next entry if not recorded below.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-05
 
 **Implemented**

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { ICON_FILES, MANIFEST_FILE, manifestTags, webManifest } from './src/manifest';
 import { OG_IMAGE_FILE, socialMetaTags, wantsSocialMeta } from './src/socialmeta';
 
 // Public address of the default build (GitHub Pages). Only used for link previews.
@@ -19,11 +20,13 @@ function socialMeta(): Plugin {
         title: 'CityWalk — swing through London',
         description: 'Walk, run, jump and swing across a storybook London. Free in your browser, with friends.',
       });
-      return html.replace('</title>', `</title>\n    ${tags}`);
+      return html.replace('</title>', `</title>\n    ${tags}\n    ${manifestTags()}`);
     },
     generateBundle() {
       if (!on) return;
       this.emitFile({ type: 'asset', fileName: OG_IMAGE_FILE, source: readFileSync('marketing/og-1200x630.jpg') });
+      this.emitFile({ type: 'asset', fileName: MANIFEST_FILE, source: webManifest() });
+      for (const f of ICON_FILES) this.emitFile({ type: 'asset', fileName: f, source: readFileSync(`marketing/icons/${f}`) });
     },
   };
 }
