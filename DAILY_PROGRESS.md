@@ -17,6 +17,7 @@ Verified work only. Newest first.
   inside the finish card.
 - Not verified: how it looks on a real phone (checked only that it fits inside the card by box
   size, no new screenshot looked at); whether it makes players try more routes. Needs a human.
+- GitHub Actions run 47759296548 (commit for this change): build, e2e and deploy all succeeded on the first attempt. Live.
 - The button's tap was not exercised by a browser test (it reuses the same start-race path as
   "Other races").
 
