@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANDMARKS } from '../src/world/data';
 import { CONFIG } from '../src/config';
-import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, dayKey, formatTime, targetResult, targetText, untilNextDaily, type BestStore } from '../src/race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, dayKey, formatTime, nextUnraced, targetResult, targetText, untilNextDaily, type BestStore } from '../src/race';
 
 const memStore = (): BestStore & { data: Record<string, number> } => {
   const data: Record<string, number> = {};
@@ -223,5 +223,21 @@ describe('untilNextDaily', () => {
   it('rolls over months and years', () => {
     expect(untilNextDaily(new Date('2026-12-31T22:00:00Z'))).toBe('2h 0m');
     expect(dayKey(new Date(Date.parse('2026-12-31T22:00:00Z') + 2 * 3600e3))).toBe('2027-01-01');
+  });
+});
+
+describe('nextUnraced', () => {
+  const routes = [dailyRoute('2026-12-07'), ...ROUTES];
+  it('suggests the first route with no time, daily first, never the one just raced', () => {
+    const done = new Set<string>();
+    const best = (id: string) => (done.has(id) ? 30 : null);
+    done.add(routes[1].id);
+    expect(nextUnraced(routes, best, routes[1].id)?.id).toBe(routes[0].id);
+    done.add(routes[0].id);
+    expect(nextUnraced(routes, best, routes[0].id)?.id).toBe(routes[2].id);
+  });
+  it('is null once every route has a time, and ignores the current route even if unraced', () => {
+    expect(nextUnraced(routes, () => 20, routes[0].id)).toBeNull();
+    expect(nextUnraced([routes[0]], () => null, routes[0].id)).toBeNull();
   });
 });

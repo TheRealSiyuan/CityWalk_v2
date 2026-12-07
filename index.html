@@ -253,6 +253,8 @@
       #done-best { margin: 0; font-weight: 700; opacity: 0.75; }
       #done-rival { margin: 6px 0 0; font-weight: 900; color: var(--teal); }
       #done-rival[hidden] { display: none; }
+      #done-next { display: block; width: 100%; margin: 10px 0 0; }
+      #done-next[hidden] { display: none; }
       #done-medal { margin: 6px 0 0; font-weight: 900; }
       #done-medal[hidden] { display: none; }
       #done-medal.new { animation: medal-pop 0.6s ease-out; }
@@ -374,6 +376,7 @@
         <p id="done-medal" hidden></p>
         <p id="done-rival" hidden></p>
         <button id="done-share" hidden>Share today’s time</button>
+        <button id="done-next" hidden></button>
         <div class="row"><button class="primary" id="done-again">Race again<span class="key-hint"> (R)</span></button><button id="done-routes">Other races</button><button id="done-close">Free roam</button></div>
       </div>
     </div>

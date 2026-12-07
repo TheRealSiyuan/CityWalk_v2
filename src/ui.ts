@@ -405,7 +405,7 @@ export class UI {
    * `shareText` shows a button that shares it, labelled for a ghost link
    * when `challenge` is set. `rival` says how the run compares with a friend's.
    */
-  raceFinished(route: string, time: string, bestText: string, isNew: boolean, shareText = '', challenge = false, rival = '', medal = '', medalTier = '', medalNew = false): void {
+  raceFinished(route: string, time: string, bestText: string, isNew: boolean, shareText = '', challenge = false, rival = '', medal = '', medalTier = '', medalNew = false, nextRace = ''): void {
     this.doneShare = shareText;
     $('done-share').hidden = !shareText;
     $('done-share').textContent = challenge ? 'Challenge a friend' : 'Share today’s time';
@@ -421,10 +421,18 @@ export class UI {
       md.classList.add('new');
     }
     $('card').classList.remove('on');
+    this.setNextRace(nextRace);
     $('done-kicker').textContent = isNew ? `${route} · new personal best` : route;
     $('done-time').textContent = time;
     $('done-best').textContent = bestText;
     $('race-done').hidden = false;
+  }
+
+  /** The finish card's "try a route you haven't raced" button; empty text hides it. */
+  setNextRace(name: string): void {
+    const b = $('done-next');
+    b.hidden = !name;
+    b.textContent = name ? `Try next: ${name}` : '';
   }
 
   /** "Daily" badge on the Race button while today's challenge has no time on this device. */

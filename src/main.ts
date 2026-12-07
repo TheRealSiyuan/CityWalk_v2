@@ -12,7 +12,7 @@ import { LANDMARKS, SPAWN, type Landmark } from './world/data';
 import { challengeFromHash, decodeChallenge, encodeChallenge, rivalLine, type Challenge } from './challenge';
 import { GhostRecorder, decodeGhost, encodeGhost, ghostPose, liveDelta, splitDelta, type Ghost, type GhostPose } from './ghost';
 import { lookScale } from './settings';
-import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTally, medalTimes, raceShareText, roomResultText, routeById, routeGoal, targetResult, targetText, type Route } from './race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTally, nextUnraced, medalTimes, raceShareText, roomResultText, routeById, routeGoal, targetResult, targetText, type Route } from './race';
 import { WATER_Y, groundHeight } from './world/river';
 import { parsePortal, portalRules } from './portal';
 import { AimLine } from './render/aimline';
@@ -180,12 +180,15 @@ const race = new Race(
       const medal = race.route ? medalLine(race.route, t, prevBest) : '';
       const tier = won ?? '';
       const upgraded = !!race.route && medalUpgrade(race.route, prevBest, t) !== null;
-      ui.raceFinished(name, formatTime(t), bestLine(t, prevBest), isNew, share, !!code, vs, medal, tier, upgraded);
+      // best() already holds this run, so the suggestion is always a route with no time yet
+      nextSuggest = race.route ? nextUnraced([dailyRoute(), ...ROUTES], (id) => race.bestFor(id), race.route.id) : null;
+      ui.raceFinished(name, formatTime(t), bestLine(t, prevBest), isNew, share, !!code, vs, medal, tier, upgraded, nextSuggest?.name ?? '');
       refreshDailyBadge();
     },
   },
 );
 let lastRoute: Route = ROUTES[0];
+let nextSuggest: Route | null = null;
 // a friend's time from your room you chose to race ("Race it"): kept across restarts of that route
 let roomTarget: { route: string; who: string; t: number } | null = null;
 // a friend's run from a challenge link: raced instead of your own best on its route, this visit
@@ -269,6 +272,7 @@ document.getElementById('race-quit')!.addEventListener('click', () => {
   beacon.visible = false;
 });
 document.getElementById('done-again')!.addEventListener('click', () => startRace(lastRoute, true));
+document.getElementById('done-next')!.addEventListener('click', () => nextSuggest && startRace(nextSuggest));
 document.getElementById('done-routes')!.addEventListener('click', openRaces);
 document.getElementById('done-close')!.addEventListener('click', () => {
   race.quit();

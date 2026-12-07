@@ -2,6 +2,28 @@
 
 Verified work only. Newest first.
 
+## 2026-12-07
+
+**Implemented**
+- **The finish card suggests a route you have not raced yet.** A "Try next: <route>" button appears
+  under the medal line (today's daily first, then the fixed routes in list order, never the route
+  just finished) and starts that race in one tap. It disappears once every route has a time on this
+  device. Nothing new is stored; the choice is worked out from the saved best times
+  (`nextUnraced` in `src/race.ts`).
+
+**Verified**
+- Build: 0 TS errors. Unit: 143 passed (2 new in `tests/race.test.ts`). Browser: 13 of 13 passed
+  locally; the race test now checks the button shows "Try next: …" on a fresh device and sits
+  inside the finish card.
+- Not verified: how it looks on a real phone (checked only that it fits inside the card by box
+  size, no new screenshot looked at); whether it makes players try more routes. Needs a human.
+- The button's tap was not exercised by a browser test (it reuses the same start-race path as
+  "Other races").
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-06
 
 **Implemented**

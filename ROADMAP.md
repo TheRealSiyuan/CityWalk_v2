@@ -55,6 +55,7 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Finish card offers an unraced route ("Try next", done 2026-12-07); check it reads well on a phone.
 - Home-screen install (done 2026-12-06): manifest + icons on the public build; check the icon and fullscreen on a real phone.
 
 - Multiplayer race: everyone in a room races the same route. First slice done 2026-11-12:

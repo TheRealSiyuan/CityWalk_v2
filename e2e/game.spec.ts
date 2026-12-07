@@ -816,6 +816,13 @@ test('desktop: no touch buttons, key hints shown, WASD and Space work', async ({
   await expect(page.locator('#race-done')).toBeVisible();
   await expect(page.locator('#card')).not.toHaveClass(/\bon\b/); // nor the finish card
   await expect(page.locator('#done-again')).toHaveText('Race again (R)');
+  // a fresh device has routes it never raced: the finish card offers one, inside the card
+  await expect(page.locator('#done-next')).toBeVisible();
+  await expect(page.locator('#done-next')).toHaveText(/^Try next: .+/);
+  const nb = await page.locator('#done-next').boundingBox();
+  const sb = await page.locator('#race-done .sheet').boundingBox();
+  expect(nb!.x).toBeGreaterThanOrEqual(sb!.x);
+  expect(nb!.x + nb!.width).toBeLessThanOrEqual(sb!.x + sb!.width);
   await page.keyboard.press('KeyR');
   await expect(page.locator('#race-done')).toBeHidden();
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state).toBe('countdown');

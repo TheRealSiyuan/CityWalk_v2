@@ -276,6 +276,14 @@ export function medalFor(route: Route, time: number): Medal | null {
 }
 
 /**
+ * The route to suggest after finishing `currentId`: the first route in `routes` (today's daily
+ * comes first in the list) that has no time on this device yet, or null once every route has one.
+ */
+export function nextUnraced(routes: Route[], best: (id: string) => number | null, currentId: string): Route | null {
+  return routes.find((r) => r.id !== currentId && best(r.id) === null) ?? null;
+}
+
+/**
  * The medal this run newly earned: better than the medal of `prevBest` (the best time before this
  * run, null if never raced), else null. A first medal on a route counts as new.
  */
