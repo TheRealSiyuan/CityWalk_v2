@@ -20,6 +20,8 @@ Verified work only. Newest first.
   no external links.
 - Not verified: a real desktop browser with a real mouse, or inside an itch.io/CrazyGames frame
   (tested in headless Chromium only).
+- GitHub Actions run 47997418488 (commit c0ff6e4): build, e2e and deploy all succeeded on the first
+  attempt. Live (deploy result; the live page was not opened).
 
 **Money earned:** £0 (not yet published on a paying channel).
 
