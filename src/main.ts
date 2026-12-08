@@ -156,6 +156,7 @@ const race = new Race(
     },
     onFinish: (t, _best, isNew) => {
       sfx.discover();
+      input.releasePointer(); // the finish card's buttons need a cursor
       ui.raceHud(false);
       beacon.visible = false;
       const run = ghostRec.finish(t, splits);
@@ -550,6 +551,7 @@ function tick(dt: number, now: number, realDt = dt): void {
     input.lastLook = now; // keep the trailing camera from fighting the autopilot
   }
   if (input.consumeRestart() && canQuickRestart(race.state, ui.menuOpen)) startRace(lastRoute, true);
+  if (input.consumeAccept() && !ui.panelOpen) ui.acceptNextUp();
   if (ui.panelOpen || race.state === 'countdown') {
     input.mx = input.my = 0;
     input.swing = false;

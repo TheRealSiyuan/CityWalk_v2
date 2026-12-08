@@ -777,6 +777,19 @@ test('desktop: no touch buttons, key hints shown, WASD and Space work', async ({
   await expect(page.locator('#btn-jump')).toBeHidden();
   await expect(page.locator('#keys')).toBeVisible();
   await page.locator('#tut-skip').click();
+  // the daily-race card can be taken from the keyboard (the cursor may be locked for mouse-look)
+  await expect(page.locator('#next-go')).toHaveText('Race it (Enter)');
+  await page.screenshot({ path: 'screenshots/desktop-next-up.png' });
+  await page.mouse.click(200, 400);
+  await expect.poll(() => page.evaluate(() => !!document.pointerLockElement)).toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#next-up')).toBeHidden();
+  await expect(page.locator('#race-hud')).toBeVisible();
+  await page.evaluate(() => document.exitPointerLock());
+  await page.locator('#race-quit').click();
+  // back to the spawn point for the movement checks (a returning player gets no tutorial)
+  await page.reload();
+  await ready(page);
   const before = await player(page);
   // software rendering at 1280x720 is slow, so hold W until the player has run a few metres
   await page.keyboard.down('KeyW');
@@ -808,6 +821,10 @@ test('desktop: no touch buttons, key hints shown, WASD and Space work', async ({
   await page.keyboard.press('KeyR');
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state).toBe('countdown');
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state, { timeout: 10_000 }).toBe('running');
+  // clicking the game locks the cursor for mouse-look; the finish card must give it back
+  const locked = () => page.evaluate(() => !!document.pointerLockElement);
+  await page.mouse.click(200, 400);
+  await expect.poll(locked).toBe(true);
   for (const [x, z] of [[-311, 222], [-372, 270], [-610, 208], [-380, 40]]) {
     await arrive(page, x, z);
     // landmarks found mid-race keep their fact card back so it cannot cover the race clock
@@ -816,6 +833,7 @@ test('desktop: no touch buttons, key hints shown, WASD and Space work', async ({
   await expect(page.locator('#race-done')).toBeVisible();
   await expect(page.locator('#card')).not.toHaveClass(/\bon\b/); // nor the finish card
   await expect(page.locator('#done-again')).toHaveText('Race again (R)');
+  await expect.poll(locked).toBe(false);
   // a fresh device has routes it never raced: the finish card offers one, inside the card
   await expect(page.locator('#done-next')).toBeVisible();
   await expect(page.locator('#done-next')).toHaveText(/^Try next: .+/);

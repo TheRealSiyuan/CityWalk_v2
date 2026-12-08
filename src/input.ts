@@ -18,6 +18,7 @@ export class Input {
 
   private jumpQueued = false;
   private restartQueued = false;
+  private acceptQueued = false;
   private keys = new Set<string>();
   private joyId = -1;
   private joyX = 0;
@@ -83,6 +84,8 @@ export class Input {
       }
       if (e.code === 'KeyE') this.keySwing = true;
       if (e.code === CONFIG.keys.restartRace) this.restartQueued = true;
+      // a focused button already answers Enter itself ("Not now" must not start a race)
+      if (e.code === CONFIG.keys.acceptOffer && !(e.target instanceof HTMLButtonElement)) this.acceptQueued = true;
     });
     window.addEventListener('keyup', (e) => {
       this.keys.delete(e.code);
@@ -201,6 +204,20 @@ export class Input {
     this.mx = x;
     this.my = y;
     this.swing = this.touchSwing || this.mouseSwing || this.keySwing;
+  }
+
+  /** Give the cursor back for a card with buttons: ends mouse-look and any held mouse swing. */
+  releasePointer(): void {
+    this.mouseSwing = false;
+    this.lookId = -1;
+    if (document.pointerLockElement) document.exitPointerLock();
+  }
+
+  /** An accept-offer key press since the last call. */
+  consumeAccept(): boolean {
+    const a = this.acceptQueued;
+    this.acceptQueued = false;
+    return a;
   }
 
   /** A race-restart key press since the last call (each press counts once). */

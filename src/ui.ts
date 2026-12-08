@@ -523,6 +523,11 @@ export class UI {
     return !$('next-up').hidden;
   }
 
+  /** Take the race on offer, if the card is up. */
+  acceptNextUp(): void {
+    if (this.nextUpShowing) $('next-go').click();
+  }
+
   hideNextUp(): void {
     clearTimeout(this.nextTimer);
     $('next-up').hidden = true;

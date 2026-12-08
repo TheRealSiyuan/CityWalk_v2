@@ -45,7 +45,7 @@ Ordered by impact on getting real players and the first revenue.
    a link (WhatsApp, Discord, iMessage); some apps cache an old preview for a while.
 7. **First-run polish**: daily-race card after a first tutorial (done 2026-11-01); "how races
    work" hint on the first countdown (done 2026-11-02); compass hides while the card shows
-   (done 2026-11-03); R restarts a race on desktop (done 2026-11-22). The daily card says when the next route arrives (done 2026-12-04).
+   (done 2026-11-03); R restarts a race on desktop (done 2026-11-22). Desktop cursor is released on the finish card and Enter takes the race card (done 2026-12-08; check with a real mouse). The daily card says when the next route arrives (done 2026-12-04).
 8. **Landmark card over the race HUD** (seen 2026-11-24, fixed 2026-11-25): landmarks found
    during a race or under the finish card now save at once but hold their fact card until you are
    back in free roam; the latest find shows, with "+N more on that run". Needs a look on a phone.

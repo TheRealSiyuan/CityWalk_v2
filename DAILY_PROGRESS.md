@@ -2,6 +2,29 @@
 
 Verified work only. Newest first.
 
+## 2026-12-08
+
+**Implemented**
+- **Fixed on desktop: the finish card could not be clicked after playing with the mouse.** Clicking
+  the game locks the cursor for mouse-look, and nothing released it, so "Race again", "Try next",
+  "Other races" and sharing were unreachable until the player pressed Esc (nothing said so). The
+  cursor is now released when a race finishes.
+- **Desktop: Enter takes the one-tap race card** ("Race it (Enter)": daily suggestion, friend's
+  challenge, "Beat <friend>"), so it works while the cursor is locked. Mouse-look is not interrupted
+  there. Key is `keys.acceptOffer` in `src/config.ts`.
+
+**Verified**
+- Reproduced first: the extended desktop test failed on the old build (cursor still locked on the
+  finish card) and passes with the fix.
+- Build: 0 TS errors. Unit: 143 passed. Browser: 13 of 13 passed locally. CrazyGames build scan:
+  no external links.
+- Not verified: a real desktop browser with a real mouse, or inside an itch.io/CrazyGames frame
+  (tested in headless Chromium only).
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-07
 
 **Implemented**

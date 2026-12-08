@@ -27,6 +27,9 @@ anywhere except the existing GitHub Pages site.
 
 ## Known issues (v0.9.0)
 
+- Desktop: while mouse-look has the cursor locked, the Race, Restart and Quit buttons need Esc
+  first (R restarts; Enter takes a race card). The finish card releases the cursor by itself
+  (2026-12-08, tested in headless Chromium only).
 - Home-screen install (2026-12-06) is checked in the build and test browser only; icon crop and fullscreen on real phones not seen. No offline mode.
 
 - Link-preview card (2026-11-21) is checked in the build and the test browser only; how each
