@@ -194,7 +194,10 @@ describe('quick restart key', () => {
     expect(canQuickRestart('finished', true)).toBe(false);
   });
   it('is a key that does not clash with movement, jump or swing', () => {
-    expect(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyE', 'ShiftLeft', 'ShiftRight']).not.toContain(CONFIG.keys.restartRace);
+    for (const k of [CONFIG.keys.restartRace, CONFIG.keys.quitRace]) {
+      expect(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyE', 'ShiftLeft', 'ShiftRight']).not.toContain(k);
+    }
+    expect(CONFIG.keys.quitRace).not.toBe(CONFIG.keys.restartRace);
   });
 });
 

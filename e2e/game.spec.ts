@@ -844,6 +844,11 @@ test('desktop: no touch buttons, key hints shown, WASD and Space work', async ({
   await page.keyboard.press('KeyR');
   await expect(page.locator('#race-done')).toBeHidden();
   await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state).toBe('countdown');
+  // Q leaves the race from the keyboard (the Quit button needs the mouse, which mouse-look holds)
+  await expect(page.locator('#race-quit')).toHaveText('Quit (Q)');
+  await page.keyboard.press('KeyQ');
+  await expect.poll(async () => (await page.evaluate(() => window.__citywalk.race)).state).toBe('idle');
+  await expect(page.locator('#race-actions')).toBeHidden();
   expect(errors).toEqual([]);
   await ctx.close();
 });

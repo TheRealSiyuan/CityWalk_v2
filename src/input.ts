@@ -18,6 +18,7 @@ export class Input {
 
   private jumpQueued = false;
   private restartQueued = false;
+  private quitQueued = false;
   private acceptQueued = false;
   private keys = new Set<string>();
   private joyId = -1;
@@ -84,6 +85,7 @@ export class Input {
       }
       if (e.code === 'KeyE') this.keySwing = true;
       if (e.code === CONFIG.keys.restartRace) this.restartQueued = true;
+      if (e.code === CONFIG.keys.quitRace) this.quitQueued = true;
       // a focused button already answers Enter itself ("Not now" must not start a race)
       if (e.code === CONFIG.keys.acceptOffer && !(e.target instanceof HTMLButtonElement)) this.acceptQueued = true;
     });
@@ -225,6 +227,13 @@ export class Input {
     const r = this.restartQueued;
     this.restartQueued = false;
     return r;
+  }
+
+  /** A race-quit key press since the last call (each press counts once). */
+  consumeQuit(): boolean {
+    const q = this.quitQueued;
+    this.quitQueued = false;
+    return q;
   }
 
   consumeJump(): boolean {

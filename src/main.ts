@@ -267,11 +267,13 @@ const openRaces = () => {
 document.getElementById('race-btn')!.addEventListener('click', openRaces);
 document.getElementById('race-close')!.addEventListener('click', () => ui.hideRoutes());
 document.getElementById('race-restart')!.addEventListener('click', () => startRace(lastRoute, true));
-document.getElementById('race-quit')!.addEventListener('click', () => {
+function quitRace(): void {
   race.quit();
   ui.raceHud(false);
+  ui.hideFinished();
   beacon.visible = false;
-});
+}
+document.getElementById('race-quit')!.addEventListener('click', quitRace);
 document.getElementById('done-again')!.addEventListener('click', () => startRace(lastRoute, true));
 document.getElementById('done-next')!.addEventListener('click', () => nextSuggest && startRace(nextSuggest));
 document.getElementById('done-routes')!.addEventListener('click', openRaces);
@@ -551,6 +553,7 @@ function tick(dt: number, now: number, realDt = dt): void {
     input.lastLook = now; // keep the trailing camera from fighting the autopilot
   }
   if (input.consumeRestart() && canQuickRestart(race.state, ui.menuOpen)) startRace(lastRoute, true);
+  if (input.consumeQuit() && canQuickRestart(race.state, ui.menuOpen)) quitRace();
   if (input.consumeAccept() && !ui.panelOpen) ui.acceptNextUp();
   if (ui.panelOpen || race.state === 'countdown') {
     input.mx = input.my = 0;

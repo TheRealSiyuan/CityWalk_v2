@@ -201,6 +201,7 @@ export const CONFIG = {
   // --- keyboard -------------------------------------------------------------
   keys: {
     restartRace: 'KeyR', // restart the current race (or race the same route again from the finish card)
+    quitRace: 'KeyQ', // leave the current race (or close the finish card) without releasing the mouse
     acceptOffer: 'Enter', // take the one-tap race card while mouse-look has the cursor locked
   },
 };

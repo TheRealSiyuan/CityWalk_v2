@@ -2,6 +2,23 @@
 
 Verified work only. Newest first.
 
+## 2026-12-09
+
+**Implemented**
+- **Desktop: Q quits a race from the keyboard** (Quit button now reads "Quit (Q)" on desktop). While
+  mouse-look holds the cursor the Quit button needed Esc plus a click. Q works during the countdown,
+  mid-race and on the finish card (it closes the card), never in free roam or with a menu open.
+  Key is `keys.quitRace` in `src/config.ts`. Quitting also hides the finish card now.
+
+**Verified**
+- Build: 0 TS errors. Unit: 143 passed (key-clash test extended to cover Q). Browser test extended:
+  Q from the countdown returns to free roam and hides the race buttons 13 of 13 passed locally.
+- Not verified: a real keyboard/mouse; the key hint look on a real desktop.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-08
 
 **Implemented**
