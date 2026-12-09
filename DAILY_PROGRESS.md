@@ -13,6 +13,7 @@ Verified work only. Newest first.
 **Verified**
 - Build: 0 TS errors. Unit: 143 passed (key-clash test extended to cover Q). Browser test extended:
   Q from the countdown returns to free roam and hides the race buttons 13 of 13 passed locally.
+- GitHub Actions run 48239656092 (commit for this change): build, e2e and deploy all succeeded.
 - Not verified: a real keyboard/mouse; the key hint look on a real desktop.
 
 **Money earned:** £0 (not yet published on a paying channel).
