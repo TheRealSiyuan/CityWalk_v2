@@ -55,6 +55,8 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Plaza swing lamps (done 2026-12-10): swing through Trafalgar Square and the Palace forecourt on a
+  phone; if the Trafalgar ones get in the way, edit `plazaLamps` in `src/config.ts`.
 - Finish card offers an unraced route ("Try next", done 2026-12-07); check it reads well on a phone.
 - Home-screen install (done 2026-12-06): manifest + icons on the public build; check the icon and fullscreen on a real phone.
 

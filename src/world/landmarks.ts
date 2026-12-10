@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CONFIG } from '../config';
 import { Builder, GABLE } from './builder';
 import { Cap } from './colliders';
 import { riverInfo, RIVER_HALF_WIDTH } from './river';
@@ -242,6 +243,22 @@ function trafalgar(b: Builder): void {
     b.anchor(s * 22, 14.5, -27);
   }
   b.anchor(0, 25.5, -35);
+}
+
+/** Tall lamp standards that give the open squares something to swing from. */
+function plazaLamps(b: Builder): void {
+  const IRON = 0x2f343c;
+  const GLOW = 0xfff0bd;
+  const h = CONFIG.plazaLamps.height;
+  for (const [x, z] of CONFIG.plazaLamps.at) {
+    b.at(x, z);
+    b.cyl(0, 0, 0, 0.55, 0.7, 1.4, IRON, 8);
+    b.cyl(0, 1.4, 0, 0.18, 0.34, h - 2, IRON, 6);
+    b.box(0, h - 1.4, 0, 2.2, 0.18, 0.18, IRON);
+    for (const s of [-1, 1]) b.sphere(s * 1.1, h - 0.8, 0, 0.45, GLOW, 1.2, 6);
+    b.sphere(0, h, 0, 0.65, GLOW, 1.2, 6);
+    b.anchor(0, h, 0);
+  }
 }
 
 function britishMuseum(b: Builder): void {
@@ -687,6 +704,7 @@ export function buildLandmarks(b: Builder, wheelMat: THREE.Material): { wheel: T
   abbey(b);
   buckingham(b);
   trafalgar(b);
+  plazaLamps(b);
   britishMuseum(b);
   stPauls(b);
   millenniumBridge(b);

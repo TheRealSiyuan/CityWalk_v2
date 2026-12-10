@@ -59,6 +59,18 @@ export const CONFIG = {
     lineOfSight: true, // never attach through a building
   },
 
+  // Tall lamp standards in the two big open squares, so Swing has something to grab there.
+  // Like the street lamps they are swing points but not solid. Positions are world metres [x, z].
+  plazaLamps: {
+    height: 16, // metres to the swing point (street lamps are 7.6)
+    at: [
+      // Trafalgar Square: the four corners
+      [-416, -8], [-344, -8], [-416, 34], [-344, 34],
+      // Buckingham Palace forecourt and the foot of The Mall
+      [-628, 180], [-628, 236], [-592, 176], [-592, 240], [-566, 192], [-566, 224],
+    ] as [number, number][],
+  },
+
   // a short hint when Swing is pressed with nothing in reach (open plazas, parks, the river)
   missHint: {
     enabled: true,

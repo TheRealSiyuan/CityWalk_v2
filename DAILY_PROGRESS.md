@@ -2,6 +2,28 @@
 
 Verified work only. Newest first.
 
+## 2026-12-10
+
+**Implemented**
+- **Trafalgar Square and the Buckingham Palace forecourt now have something to swing from.** Ten tall
+  lamp standards (16 m, four in the square, six at the Palace and the foot of The Mall) are swing
+  points. Like the street lamps they are not solid. Height and positions: `plazaLamps` in
+  `src/config.ts`.
+
+**Verified**
+- Build: 0 TS errors. Unit: 146 passed (3 new in `tests/plaza.test.ts`). Browser: 13 of 13 passed
+  locally. CrazyGames package scan: passed.
+- Measured in a ground-level sample (spots × 8 headings) with nothing to grab: Trafalgar about
+  10% → under 1%, Palace forecourt about 26% → 4%.
+- Hold-Swing bot, foot of The Mall to the Palace (95 m): 13.5 s → 4.0 s. Two straight crossings of
+  Trafalgar Square got slower (5.6 → 6.4 s and 4.8 → 6.4 s): the nearer lamp wins over a far roof.
+- Lamps seen in phone-sized headless screenshots. Not verified: how swinging there feels, or frame
+  rate on a real phone. Needs a human.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-09
 
 **Implemented**
