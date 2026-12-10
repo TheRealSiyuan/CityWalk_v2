@@ -19,6 +19,8 @@ Verified work only. Newest first.
   Trafalgar Square got slower (5.6 → 6.4 s and 4.8 → 6.4 s): the nearer lamp wins over a far roof.
 - Lamps seen in phone-sized headless screenshots. Not verified: how swinging there feels, or frame
   rate on a real phone. Needs a human.
+- GitHub Actions run 48482871219 (commit 267e429): build, e2e and deploy all succeeded. The live
+  page was not opened.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
