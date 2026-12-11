@@ -2,6 +2,26 @@
 
 Verified work only. Newest first.
 
+## 2026-12-11
+
+**Implemented**
+- **Fixed: menus on phones held sideways and in small game-portal frames.** At 667×375, 844×390 and
+  800×450 the journal's Done button (and some settings) sat below the fold, as did the race list's
+  Close. The journal and race list now use a wider, compact layout on short wide screens, and Close
+  stays at the bottom of the race list on any screen.
+- **Fixed: the finish card's "Try next" button** (added 2026-12-07) showed as an unstyled grey
+  browser button on every screen. It now matches the card.
+
+**Verified**
+- Build: 0 TS errors. Unit: 146 passed. Browser: 14 of 14 passed locally (1 new: journal Done and
+  race list Close are on screen at 667×375 and 800×450). CrazyGames package scan: passed.
+- Looked at headless screenshots at 667×375, 844×390, 800×450 and 360×640. Not verified: a real
+  phone or a real portal frame.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-10
 
 **Implemented**

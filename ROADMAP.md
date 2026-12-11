@@ -55,6 +55,9 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Short wide screens (done 2026-12-11): journal and race list fit phones held sideways and 800×450
+  portal frames; check once on a real phone in landscape.
+
 - Plaza swing lamps (done 2026-12-10): swing through Trafalgar Square and the Palace forecourt on a
   phone; if the Trafalgar ones get in the way, edit `plazaLamps` in `src/config.ts`.
 - Finish card offers an unraced route ("Try next", done 2026-12-07); check it reads well on a phone.

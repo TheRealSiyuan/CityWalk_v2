@@ -939,3 +939,31 @@ test('install: the public build serves a manifest and icons that load', async ({
   }
   expect((await request.get('/apple-touch-icon.png')).ok()).toBe(true);
 });
+
+test('short wide screens: journal Done and race list Close are on screen without scrolling', async ({ browser }) => {
+  // a phone held sideways, and a small game-portal frame
+  for (const viewport of [{ width: 667, height: 375 }, { width: 800, height: 450 }]) {
+    const ctx = await browser.newContext({ viewport, hasTouch: true, isMobile: true, baseURL: 'http://localhost:4173' });
+    const page = await ctx.newPage();
+    const errors = trackErrors(page);
+    await page.goto('/?solo=1');
+    await ready(page);
+    await dismissIfShown(page, '#tutorial', '#tut-skip');
+    await dismissIfShown(page, '#next-up', '#next-no');
+    // in the viewport AND not scrolled out of its sheet
+    const reachable = (id: string) =>
+      page.locator(id).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.bottom - 3));
+      });
+    await page.locator('#progress').tap();
+    expect(await reachable('#close')).toBe(true);
+    await page.locator('#close').tap();
+    await page.locator('#race-btn').tap();
+    expect(await reachable('#race-close')).toBe(true);
+    await page.locator('#race-close').tap();
+    await expect(page.locator('#race-panel')).toBeHidden();
+    expect(errors).toEqual([]);
+    await ctx.close();
+  }
+});
