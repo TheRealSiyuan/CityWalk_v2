@@ -17,6 +17,8 @@ Verified work only. Newest first.
   race list Close are on screen at 667×375 and 800×450). CrazyGames package scan: passed.
 - Looked at headless screenshots at 667×375, 844×390, 800×450 and 360×640. Not verified: a real
   phone or a real portal frame.
+- GitHub Actions run 48724151149 (commit 58144e8): build, e2e and deploy all succeeded. The live
+  page was not opened.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
