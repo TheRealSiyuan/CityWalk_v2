@@ -967,3 +967,33 @@ test('short wide screens: journal Done and race list Close are on screen without
     await ctx.close();
   }
 });
+
+test('short wide screens: race controls stay off the middle of the screen', async ({ browser }) => {
+  for (const viewport of [{ width: 667, height: 375 }, { width: 800, height: 450 }]) {
+    const ctx = await browser.newContext({ viewport, hasTouch: true, isMobile: true, baseURL: 'http://localhost:4173' });
+    const page = await ctx.newPage();
+    const errors = trackErrors(page);
+    await page.goto('/?solo=1');
+    await ready(page);
+    await dismissIfShown(page, '#tutorial', '#tut-skip');
+    await expect(page.locator('#next-up')).toBeVisible();
+    await page.locator('#next-go').tap();
+    await expect(page.locator('#race-hud')).toBeVisible();
+    // measure with the Share button shown, as on the public build, to catch a clash with it
+    await page.evaluate(() => document.body.classList.remove('solo'));
+    const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    // timer to next-stop line stay in the upper part, clear of the character in the middle
+    expect((await box('#race-next')).y + (await box('#race-next')).height).toBeLessThan(viewport.height * 0.45);
+    const share = await box('#share');
+    for (const sel of ['#race-restart', '#race-quit']) {
+      const b = await box(sel);
+      expect(b.x).toBeGreaterThan(viewport.width * 0.65); // top-right corner
+      expect(b.y).toBeGreaterThanOrEqual(share.y + share.height);
+      expect(b.y + b.height).toBeLessThan(viewport.height * 0.35);
+    }
+    await page.locator('#race-quit').tap();
+    await expect(page.locator('#race-hud')).toBeHidden();
+    expect(errors).toEqual([]);
+    await ctx.close();
+  }
+});

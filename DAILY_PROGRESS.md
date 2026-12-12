@@ -2,6 +2,24 @@
 
 Verified work only. Newest first.
 
+## 2026-12-12
+
+**Implemented**
+- **Fixed: Restart and Quit covered the character during races on phones held sideways** (and in
+  small game-portal frames). On screens up to 500 px tall they now sit in the top-right corner, so
+  the race timer and next stop stay in the upper part of the screen.
+
+**Verified**
+- Build: 0 TS errors. Unit: 146 passed. Browser: 15 of 15 passed locally (1 new: race controls at
+  667×375 and 800×450, including clearance from the Share button). CrazyGames package scan: passed.
+- Looked at headless screenshots before and after at 667×375, 844×390 and 800×450. The countdown
+  digit still passes over the character for the 3 seconds before the start. Not verified: a real
+  phone or a real portal frame.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-11
 
 **Implemented**

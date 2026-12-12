@@ -207,8 +207,12 @@
         background: var(--paper); border-radius: 18px; padding: 9px 14px; font-weight: 800; font-size: 14px; line-height: 1.3; box-shadow: 0 5px 0 rgba(58, 44, 37, 0.14), 0 12px 28px rgba(58, 44, 37, 0.22); z-index: 3;
       }
       #race-hint[hidden] { display: none; }
-      /* short landscape screens: the HUD reaches the middle, so the hint sits between the thumb controls and the digit shrinks below Restart/Quit */
+      /* short landscape screens: Restart/Quit move to the top-right corner so the HUD stays above your character;
+         the hint sits between the thumb controls and the countdown digit shrinks below the HUD */
       @media (max-height: 500px) {
+        /* no transform here, so the fixed buttons below are placed against the screen, not the HUD */
+        #race-hud { left: 0; right: 0; transform: none; }
+        #race-actions { position: fixed; right: calc(10px + var(--sar)); top: calc(58px + var(--sat)); }
         #race-hint { top: auto; bottom: calc(14px + var(--sab)); width: min(300px, 34vw); font-size: 13px; }
         #countdown { font-size: 72px; padding-top: 70px; }
       }

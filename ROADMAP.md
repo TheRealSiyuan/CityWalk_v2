@@ -57,6 +57,7 @@ Ordered by impact on getting real players and the first revenue.
 
 - Short wide screens (done 2026-12-11): journal and race list fit phones held sideways and 800×450
   portal frames; check once on a real phone in landscape.
+  The race HUD there no longer covers the character (Restart/Quit moved top right, 2026-12-12).
 
 - Plaza swing lamps (done 2026-12-10): swing through Trafalgar Square and the Palace forecourt on a
   phone; if the Trafalgar ones get in the way, edit `plazaLamps` in `src/config.ts`.
