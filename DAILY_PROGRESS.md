@@ -15,6 +15,8 @@ Verified work only. Newest first.
 - Looked at headless screenshots before and after at 667×375, 844×390 and 800×450. The countdown
   digit still passes over the character for the 3 seconds before the start. Not verified: a real
   phone or a real portal frame.
+- GitHub Actions run 48938589168 (commit 21bd842): build, e2e and deploy all succeeded. The live
+  page was not opened.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
