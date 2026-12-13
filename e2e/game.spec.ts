@@ -997,3 +997,20 @@ test('short wide screens: race controls stay off the middle of the screen', asyn
     await ctx.close();
   }
 });
+
+test('frame rate capped at 30: the picture stays sharp instead of dropping to the lowest resolution', async ({ page }) => {
+  await page.goto('/?solo=1');
+  await ready(page);
+  const r = await page.evaluate(() => {
+    const g = window.__citywalk as unknown as { pause(on: boolean): void; advance(dt: number): void; pixelRatio: number };
+    g.pause(true); // step the game by hand, as a screen capped at 30 fps would
+    const seen: number[] = [g.pixelRatio];
+    for (let i = 0; i < 300; i++) {
+      g.advance(1 / 30);
+      seen.push(g.pixelRatio);
+    }
+    return { start: seen[0], lowest: Math.min(...seen), end: g.pixelRatio };
+  });
+  expect(r.lowest).toBeLessThan(r.start); // it did try a lower resolution
+  expect(r.end).toBe(r.start); // and took it back when that bought nothing
+});

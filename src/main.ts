@@ -16,6 +16,7 @@ import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalF
 import { WATER_Y, groundHeight } from './world/river';
 import { parsePortal, portalRules } from './portal';
 import { AimLine } from './render/aimline';
+import { Resolution } from './render/resolution';
 import { MissHint } from './player/misshint';
 
 // We author colours as final display values, so skip three's colour management.
@@ -51,7 +52,8 @@ const shareUrl = (): string =>
 const dpr = window.devicePixelRatio || 1;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 2, powerPreference: 'high-performance', stencil: false });
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-let pixelRatio = Math.min(dpr, CONFIG.perf.maxPixelRatio);
+const resolution = new Resolution(Math.min(dpr, CONFIG.perf.maxPixelRatio));
+let pixelRatio = resolution.ratio;
 renderer.setPixelRatio(pixelRatio);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(CONFIG.camera.baseFov, 1, 0.3, 2600);
@@ -516,7 +518,6 @@ let sendTimer = 0;
 let frames = 0;
 let fpsTime = 0;
 let fps = 60;
-let stableGood = 0;
 let jumpLatch = false;
 const move = { mx: 0, my: 0, jump: false, swing: false, camYaw: 0 };
 const prev = { ...player.pos };
@@ -661,20 +662,12 @@ function tick(dt: number, now: number, realDt = dt): void {
   // dynamic resolution: trade pixels for frame rate on slower phones
   frames++;
   fpsTime += dt;
-  if (fpsTime >= 1.5) {
+  if (fpsTime >= CONFIG.perf.sampleSeconds) {
     fps = frames / fpsTime;
     frames = 0;
     fpsTime = 0;
-    const P = CONFIG.perf;
-    if (fps < 45 && pixelRatio > P.minPixelRatio) {
-      pixelRatio = Math.max(P.minPixelRatio, pixelRatio - 0.2);
-      renderer.setPixelRatio(pixelRatio);
-      stableGood = 0;
-    } else if (fps > 57 && pixelRatio < Math.min(dpr, P.maxPixelRatio) && ++stableGood >= 4) {
-      pixelRatio = Math.min(dpr, P.maxPixelRatio, pixelRatio + 0.1);
-      renderer.setPixelRatio(pixelRatio);
-      stableGood = 0;
-    }
+    const next = resolution.update(fps);
+    if (next !== pixelRatio) renderer.setPixelRatio((pixelRatio = next));
     ui.showFrameRate(fps, pixelRatio);
   }
 }

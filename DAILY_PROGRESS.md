@@ -2,6 +2,26 @@
 
 Verified work only. Newest first.
 
+## 2026-12-13
+
+**Implemented**
+- **Fixed: a screen capped at 30 fps would turn the game blurry and keep it that way** (for example a
+  phone in low-power mode or a battery saver). The game lowers its resolution when frames are slow;
+  it now checks that this buys frames, and if two steps gain nothing it restores the sharp picture and
+  retries only rarely. Slow graphics chips still get the lower resolution. Tuning: `perf` in
+  `src/config.ts`.
+
+**Verified**
+- Build: 0 TS errors. Unit: 155 passed (9 new in `tests/resolution.test.ts`, pretend devices).
+  Browser: 16 of 16 passed locally (1 new: the real game stepped at 30 fps ends at full resolution).
+  CrazyGames package scan: passed.
+- Not verified: a real phone, in low-power mode or otherwise. The fault was found by reading the
+  code, not reported by a player.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-12
 
 **Implemented**

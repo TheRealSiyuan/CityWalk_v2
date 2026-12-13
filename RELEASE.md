@@ -40,6 +40,9 @@ anywhere except the existing GitHub Pages site.
   On 2026-12-03 a bot that holds Swing and steers straight at each stop earned gold on the 28 Dec daily.
 - Frame rate on real phones is unmeasured (tests use software rendering). Players can now see it
   in-game: journal → "Frame rate: shown".
+- Automatic resolution (2026-12-13) gives the sharp picture back when lowering it buys no frames;
+  tested with pretend devices only. A phone that is slow for reasons other than graphics may still
+  blur for a few seconds while it tries.
 - A friend who connects just as the game re-joins the room (it does so while you are alone) can
   wait up to about 27 s to appear (about 6 s less in theory since 2026-11-07, not yet measured).
   The permanent empty street this could cause was fixed on 2026-11-04. Under heavy CPU load in

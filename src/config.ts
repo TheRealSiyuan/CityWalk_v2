@@ -208,6 +208,19 @@ export const CONFIG = {
   perf: {
     maxPixelRatio: 1.5,
     minPixelRatio: 0.65,
+    sampleSeconds: 1.5, // the frame rate is measured (and the resolution adjusted) this often
+    lowFps: 45, // below this, try a lower resolution...
+    highFps: 57, // ...and above this for `goodWindows` measurements, creep back up
+    goodWindows: 4,
+    stepDown: 0.2,
+    stepUp: 0.1,
+    // lowering must buy frames: after `trialSteps` steps without a `minGain` share more, undo them
+    // (a screen capped at 30 fps, or a slow processor, gains nothing from a blurrier picture)
+    trialSteps: 2,
+    minGain: 0.1,
+    worseShare: 0.8, // after undoing, try again if the frame rate falls below this share of then
+    retryWindows: 20, // ...or after this many measurements, doubling each useless try
+    maxRetryWindows: 320,
   },
 
   // --- keyboard -------------------------------------------------------------

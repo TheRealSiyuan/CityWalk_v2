@@ -70,6 +70,8 @@ Ordered by impact on getting real players and the first revenue.
   done 2026-11-14: that race shows the friend's time as a target and the finish says who won.
   Nothing more here until players use it.
 - Measure real-phone frame rate (ask testers; in-game readout added 2026-11-20), tune quality presets.
+  Capped-screen blur fixed 2026-12-13: on a phone in low-power mode the readout should show about
+  30 fps and the resolution returning to its usual value within a few seconds.
 - Swing feel: "nothing to swing from" hint on a missed press (done 2026-11-17, needs a look);
   anchor preview line and on-target reticle (done 2026-11-08); rope tension hum
   (done 2026-11-09, needs a listen); landing crouch/roll (done 2026-11-10, needs a look).
