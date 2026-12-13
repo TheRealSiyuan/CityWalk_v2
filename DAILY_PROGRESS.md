@@ -17,6 +17,8 @@ Verified work only. Newest first.
   CrazyGames package scan: passed.
 - Not verified: a real phone, in low-power mode or otherwise. The fault was found by reading the
   code, not reported by a player.
+- GitHub Actions run 49073781412 (commit 4e173a6): build, e2e and deploy all succeeded. The live
+  page was not opened.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
