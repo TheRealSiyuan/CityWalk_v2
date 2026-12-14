@@ -2,6 +2,24 @@
 
 Verified work only. Newest first.
 
+## 2026-12-14
+
+**Implemented**
+- **Fixed: races gave no direction to the next stop.** The compass is hidden while racing, so the
+  HUD showed only a name and distance, and the golden beacon cannot be seen when the stop is behind
+  you. The next-stop line now has an arrow that turns with the camera.
+
+**Verified**
+- Build: 0 TS errors. Unit: 157 passed (2 new in `tests/race.test.ts`). Browser: 16 of 16 passed
+  locally (race test now checks the arrow from both sides of a stop). CrazyGames package scan: passed.
+- Looked at headless screenshots at 390×844 and 667×375. Not verified: a real phone.
+- GitHub Actions run 49222815359 (commit 6882a7c): build, e2e and deploy all succeeded. The live
+  page was not opened.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-13
 
 **Implemented**
