@@ -12,7 +12,7 @@ import { LANDMARKS, SPAWN, type Landmark } from './world/data';
 import { challengeFromHash, decodeChallenge, encodeChallenge, rivalLine, type Challenge } from './challenge';
 import { GhostRecorder, decodeGhost, encodeGhost, ghostPose, liveDelta, splitDelta, type Ghost, type GhostPose } from './ghost';
 import { lookScale } from './settings';
-import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTally, nextUnraced, medalTimes, raceShareText, roomResultText, routeById, routeGoal, targetResult, targetText, type Route } from './race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, formatTime, medalFor, medalLine, medalUpgrade, medalPace, medalTally, nextUnraced, medalTimes, raceShareText, roomResultText, routeById, routeGoal, screenBearing, targetResult, targetText, type Route } from './race';
 import { WATER_Y, groundHeight } from './world/river';
 import { parsePortal, portalRules } from './portal';
 import { AimLine } from './render/aimline';
@@ -484,16 +484,10 @@ function updateLandmarks(dt: number): void {
   compassTimer -= dt;
   if (compassTimer <= 0) {
     compassTimer = 0.1;
-    const stop = race.active ? race.stop : null;
-    if (stop) {
-      const bearing = Math.atan2(stop.x - p.x, -(stop.z - p.z));
-      const facing = Math.atan2(-Math.sin(camYaw), Math.cos(camYaw));
-      ui.setCompass(stop, bearing - facing, Math.hypot(stop.x - p.x, stop.z - p.z));
-    } else if (nearest && !ui.tutorialActive) {
+    // while racing, the arrow in the race HUD points the way instead
+    if (!race.active && nearest && !ui.tutorialActive) {
       // bearing relative to where the camera looks
-      const bearing = Math.atan2(nearest.x - p.x, -(nearest.z - p.z));
-      const facing = Math.atan2(-Math.sin(camYaw), Math.cos(camYaw));
-      ui.setCompass(nearest, bearing - facing, nd);
+      ui.setCompass(nearest, screenBearing(p.x, p.z, nearest.x, nearest.z, camYaw), nd);
     } else ui.setCompass(null, 0, 0);
   }
 }
@@ -620,6 +614,8 @@ function tick(dt: number, now: number, realDt = dt): void {
       const total = race.route!.stops.length;
       const d = Math.hypot(stop.x - player.pos.x, stop.z - player.pos.z);
       ui.raceTick(formatTime(race.time), `${race.next + 1}/${total} · ${stop.name} · ${Math.round(d / 5) * 5} m`);
+      // every frame, so it turns smoothly with the camera
+      ui.raceArrow(screenBearing(player.pos.x, player.pos.z, stop.x, stop.z, camYaw));
       if (roomTarget) ui.raceTargetPassed(race.time > roomTarget.t);
       // one goal at a time: the medal chip gives way to a friend's time you chose to race
       ui.raceMedal(!roomTarget && raceMedals ? medalPace(raceMedals, race.time) : null);

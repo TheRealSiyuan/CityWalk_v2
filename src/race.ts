@@ -109,6 +109,15 @@ export function canQuickRestart(state: RaceState, menuOpen: boolean): boolean {
   return !menuOpen && state !== 'idle';
 }
 
+/**
+ * Which way (tx, tz) lies from (x, z) for a camera at `camYaw`, in radians clockwise from
+ * straight up the screen: 0 ahead, +π/2 to the right, ±π behind. Turns the direction arrows.
+ */
+export function screenBearing(x: number, z: number, tx: number, tz: number, camYaw: number): number {
+  const d = Math.atan2(tx - x, -(tz - z)) - Math.atan2(-Math.sin(camYaw), Math.cos(camYaw));
+  return Math.atan2(Math.sin(d), Math.cos(d));
+}
+
 export function formatTime(t: number): string {
   const m = Math.floor(t / 60);
   const s = t - m * 60;

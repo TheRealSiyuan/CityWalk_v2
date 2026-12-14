@@ -195,6 +195,12 @@
       #race-medal.bronze { background: #dfa77a; }
       #race-medal.passed { opacity: 0.55; text-decoration: line-through; }
       #race-next { background: var(--paper); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+      #race-next { display: flex; align-items: center; gap: 7px; }
+      /* points to the next stop, relative to where the camera looks */
+      #race-arrow {
+        flex: none; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent;
+        border-bottom: 17px solid var(--coral); transform-origin: 50% 60%;
+      }
       #race-actions { display: flex; gap: 6px; pointer-events: auto; }
       #race-actions .chip { padding: 6px 12px; font-size: 13px; }
       #countdown {
@@ -333,7 +339,7 @@
     <div id="race-hud" hidden>
       <div id="race-time">0:00.0</div>
       <div id="race-chips"><div id="race-target" hidden></div><div id="race-medal" hidden></div><div id="race-gap" hidden></div></div>
-      <div id="race-next"></div>
+      <div id="race-next"><i id="race-arrow" aria-hidden="true"></i><span id="race-next-text"></span></div>
       <div id="race-actions"><button class="chip" id="race-restart">Restart<span class="key-hint"> (R)</span></button><button class="chip" id="race-quit">Quit<span class="key-hint"> (Q)</span></button></div>
     </div>
     <div id="countdown" hidden></div>

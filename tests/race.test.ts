@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANDMARKS } from '../src/world/data';
 import { CONFIG } from '../src/config';
-import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, dayKey, formatTime, nextUnraced, targetResult, targetText, untilNextDaily, type BestStore } from '../src/race';
+import { ROUTES, Race, bestLine, canQuickRestart, dailyRoute, dayKey, formatTime, nextUnraced, screenBearing, targetResult, targetText, untilNextDaily, type BestStore } from '../src/race';
 
 const memStore = (): BestStore & { data: Record<string, number> } => {
   const data: Record<string, number> = {};
@@ -242,5 +242,21 @@ describe('nextUnraced', () => {
   it('is null once every route has a time, and ignores the current route even if unraced', () => {
     expect(nextUnraced(routes, () => 20, routes[0].id)).toBeNull();
     expect(nextUnraced([routes[0]], () => null, routes[0].id)).toBeNull();
+  });
+});
+
+describe('direction arrow', () => {
+  // camYaw 0 looks along -z, with +x to the right of the screen
+  it('reads ahead, right, behind and left relative to the camera', () => {
+    expect(screenBearing(0, 0, 0, -10, 0)).toBeCloseTo(0);
+    expect(screenBearing(0, 0, 10, 0, 0)).toBeCloseTo(Math.PI / 2);
+    expect(Math.abs(screenBearing(0, 0, 0, 10, 0))).toBeCloseTo(Math.PI);
+    expect(screenBearing(0, 0, -10, 0, 0)).toBeCloseTo(-Math.PI / 2);
+  });
+
+  it('turns with the camera and stays within half a turn', () => {
+    // camYaw +90° looks along -x, so a stop along -x is dead ahead
+    expect(screenBearing(0, 0, -10, 0, Math.PI / 2)).toBeCloseTo(0);
+    for (let yaw = -7; yaw <= 7; yaw += 0.5) expect(Math.abs(screenBearing(0, 0, 3, 4, yaw))).toBeLessThanOrEqual(Math.PI + 1e-9);
   });
 });

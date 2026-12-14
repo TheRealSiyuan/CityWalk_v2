@@ -55,6 +55,9 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Race direction arrow (done 2026-12-14): the next-stop line in the race HUD now has an arrow. It was
+  missing because the compass is hidden while racing. Check on a phone that it reads at a glance.
+
 - Short wide screens (done 2026-12-11): journal and race list fit phones held sideways and 800×450
   portal frames; check once on a real phone in landscape.
   The race HUD there no longer covers the character (Restart/Quit moved top right, 2026-12-12).

@@ -352,7 +352,12 @@ export class UI {
 
   raceTick(time: string, next: string): void {
     $('race-time').textContent = time;
-    $('race-next').textContent = next;
+    $('race-next-text').textContent = next;
+  }
+
+  /** Point the race HUD's arrow at the next stop (radians clockwise from straight ahead). */
+  raceArrow(angle: number): void {
+    $('race-arrow').style.transform = `rotate(${angle.toFixed(2)}rad)`;
   }
 
   /** A friend's time you are racing ("Beat Swift Otter · 1:23.4"): null hides it. */

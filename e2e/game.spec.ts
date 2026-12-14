@@ -356,6 +356,22 @@ test('race: pick a route, count down, take every checkpoint, finish and keep a p
   await expect(page.locator('#race-next')).toContainText('1/');
   await expect(page.locator('#race-gap')).toBeHidden(); // no ghost yet on a first run
 
+  // the arrow beside the next stop points at it relative to the camera, from either side of it
+  await expect(page.locator('#race-arrow')).toBeVisible();
+  const arrowError = () =>
+    page.evaluate(() => {
+      const g = window.__citywalk;
+      const [tx, tz] = g.race.stops[g.race.next];
+      const shown = Number(/rotate\((-?[\d.]+)rad\)/.exec(document.getElementById('race-arrow')!.style.transform)?.[1]);
+      const want = Math.atan2(tx - g.player.x, -(tz - g.player.z)) - Math.atan2(-Math.sin(g.cam.yaw), Math.cos(g.cam.yaw));
+      return Math.abs(Math.atan2(Math.sin(shown - want), Math.cos(shown - want)));
+    });
+  await expect.poll(arrowError).toBeLessThan(0.1);
+  for (const dx of [60, -60]) {
+    await page.evaluate((x) => window.__citywalk.teleport(x, 0.5, 222), -311 + dx);
+    await expect.poll(arrowError).toBeLessThan(0.1);
+  }
+
   await expect(page.locator('#race-restart .key-hint')).toBeHidden(); // no key hint on touch
   // restart puts the clock back to a countdown
   await page.locator('#race-restart').tap();

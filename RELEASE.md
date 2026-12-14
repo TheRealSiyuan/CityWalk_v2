@@ -35,6 +35,8 @@ anywhere except the existing GitHub Pages site.
 - Link-preview card (2026-11-21) is checked in the build and the test browser only; how each
   chat app renders it has not been seen. Its address is fixed to the GitHub Pages URL in
   `vite.config.ts` (`PUBLIC_URL`); change it there if the game moves.
+- The race direction arrow (2026-12-14) points straight at the next stop, not along a clear path,
+  so it can point across a building or the river. Seen only in headless screenshots.
 - Race medal targets (2026-11-23) are set from straight-line route length and bot runs, not from
   human play; some dailies route around buildings or the river and may be harder than others.
   On 2026-12-03 a bot that holds Swing and steers straight at each stop earned gold on the 28 Dec daily.
