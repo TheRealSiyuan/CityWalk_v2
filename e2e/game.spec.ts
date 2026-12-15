@@ -1030,3 +1030,29 @@ test('frame rate capped at 30: the picture stays sharp instead of dropping to th
   expect(r.lowest).toBeLessThan(r.start); // it did try a lower resolution
   expect(r.end).toBe(r.start); // and took it back when that bought nothing
 });
+
+test('desktop first visit: the tutorial waits for a first press and shows no touch hints', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 800, height: 450 }, hasTouch: false, isMobile: false, baseURL: 'http://localhost:4173' });
+  const page = await ctx.newPage();
+  const errors = trackErrors(page);
+  await page.goto(url('tutorialwait'));
+  await ready(page);
+  const stepOne = page.locator('#tut-dots b').first();
+  // step the game far past every step's time limit without pressing anything
+  const run = (s: number) => page.evaluate((s) => {
+    window.__citywalk.pause(true);
+    for (let t = 0; t < s; t += 0.1) window.__citywalk.advance(0.1);
+    window.__citywalk.pause(false);
+  }, s);
+  await run(20);
+  await expect(page.locator('#tutorial')).toBeVisible();
+  await expect(stepOne).toHaveClass('now');
+  await expect(page.locator('#ghost-move')).toBeHidden();
+  await expect(page.locator('#ghost-look')).toBeHidden();
+  // one key press and the step timers run as before
+  await page.keyboard.press('KeyW');
+  await run(5);
+  await expect(stepOne).toHaveClass('done');
+  expect(errors).toEqual([]);
+  await ctx.close();
+});

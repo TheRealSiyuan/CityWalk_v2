@@ -629,7 +629,8 @@ function tick(dt: number, now: number, realDt = dt): void {
     }
   }
   updateReticle();
-  ui.updateTutorial(dt, tut);
+  // the step timers wait for the first press, so a slow starter does not miss the tutorial
+  if (input.engaged) ui.updateTutorial(dt, tut);
   sfx.setWind(Math.hypot(player.vel.x, player.vel.y, player.vel.z));
   hum = ropeHum(player.rope ? ropeTension(player.pos, player.vel, player.rope.anchor) : null);
   sfx.setRopeHum(hum.gain, hum.freq, CONFIG.ropeHum.smoothing);

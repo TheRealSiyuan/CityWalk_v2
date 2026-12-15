@@ -2,6 +2,28 @@
 
 Verified work only. Newest first.
 
+## 2026-12-15
+
+**Implemented**
+- **Fixed: the desktop first visit.** Two faults, both on desktop only (the likely audience on game
+  portals). (1) The touch tutorial's hint circles (a dashed joystick ring and a sliding dot) showed over
+  the game next to the "WASD" instruction; they are now hidden on desktop. (2) The four tutorial steps
+  ran on timers from page load, so a player who took a few seconds to look around lost the whole
+  tutorial (about 12 s) before pressing anything, and the daily-race nudge then timed out too. The step
+  timers now start at the player's first press or touch. Phones get this as well.
+
+**Verified**
+- Build: 0 TS errors. Unit: 157 passed. Browser: 17 of 17 passed locally (1 new: at 800×450 with no
+  touch, 20 s of game time pass with the tutorial still on step one and no touch hints visible; one
+  key press and the step completes). CrazyGames package scan: passed.
+- Looked at headless screenshots at 1280×720, 800×450 and 390×844 before the change. Not verified: a
+  real desktop browser or phone; whether the tutorial's step lengths themselves (3, 2, 2.5, 5 s) are right.
+- GitHub Actions: see the line added after the push.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-14
 
 **Implemented**

@@ -189,6 +189,11 @@ export class Input {
     if (e.pointerId === this.lookId) this.lookId = -1;
   };
 
+  /** True once the player has pressed or touched the game at all. */
+  get engaged(): boolean {
+    return this.gestured;
+  }
+
   /** Call once per frame before reading mx/my/swing. */
   poll(): void {
     const k = this.keys;

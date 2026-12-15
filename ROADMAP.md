@@ -55,6 +55,9 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Desktop first visit (done 2026-12-15): touch hint circles hidden on desktop; tutorial step timers start at the
+  first press. Check on a real desktop browser; the step lengths (3/2/2.5/5 s in `src/ui.ts`) are unchanged.
+
 - Race direction arrow (done 2026-12-14): the next-stop line in the race HUD now has an arrow. It was
   missing because the compass is hidden while racing. Check on a phone that it reads at a glance.
 
