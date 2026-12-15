@@ -18,7 +18,7 @@ Verified work only. Newest first.
   key press and the step completes). CrazyGames package scan: passed.
 - Looked at headless screenshots at 1280×720, 800×450 and 390×844 before the change. Not verified: a
   real desktop browser or phone; whether the tutorial's step lengths themselves (3, 2, 2.5, 5 s) are right.
-- GitHub Actions: see the line added after the push.
+- GitHub Actions run 49474605473 (commit 12de72f): build, e2e and deploy all succeeded. The live page was not opened.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
