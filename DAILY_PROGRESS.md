@@ -12,6 +12,8 @@ Verified work only. Newest first.
 - Build: 0 TS errors. Unit: 157 passed. Browser: 18 of 18 passed on the second full run (1 new).
   On the first run the mobile load test failed its canvas colour count; it then passed alone both
   with and without this change, and in the second full run. CrazyGames package scan: passed.
+- GitHub Actions run 49731197263 (commit 34c15cc): build, e2e and deploy all succeeded. The live
+  page was not opened.
 - Not verified: a real desktop browser, or Esc in a fullscreen portal frame (browsers use Esc to
   leave fullscreen).
 
