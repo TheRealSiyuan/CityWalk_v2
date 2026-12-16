@@ -1056,3 +1056,32 @@ test('desktop first visit: the tutorial waits for a first press and shows no tou
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+test('desktop: Esc and a click outside close the journal and the race list', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 800, height: 450 }, hasTouch: false, isMobile: false, baseURL: 'http://localhost:4173' });
+  const page = await ctx.newPage();
+  const errors = trackErrors(page);
+  await page.goto(url('escmenus'));
+  await ready(page);
+  await page.locator('#tut-skip').click();
+
+  await page.locator('#progress').click();
+  await expect(page.locator('#close')).toHaveText('Done (Esc)');
+  await page.locator('#name').fill('Esc Tester'); // Esc works from the name box and keeps the name
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#panel')).toBeHidden();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('citywalk.name'))).toBe('Esc Tester');
+
+  await page.locator('#race-btn').click();
+  await expect(page.locator('#race-close')).toHaveText('Close (Esc)');
+  await page.screenshot({ path: 'screenshots/desktop-race-list.png' });
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#race-panel')).toBeHidden();
+
+  await page.locator('#race-btn').click();
+  await page.mouse.click(10, 225); // beside the sheet
+  await expect(page.locator('#race-panel')).toBeHidden();
+  expect(await page.evaluate(() => window.__citywalk.race.state)).toBe('idle');
+  expect(errors).toEqual([]);
+  await ctx.close();
+});

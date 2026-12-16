@@ -55,6 +55,11 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Small phones (seen 2026-12-16 in a headless 320×568 screenshot): the first-race hint box covers
+  the character for its few seconds. Move or shrink it on narrow screens.
+
+- Desktop menus (done 2026-12-16): Esc closes the journal and race list. Check on a real desktop.
+
 - Desktop first visit (done 2026-12-15): touch hint circles hidden on desktop; tutorial step timers start at the
   first press. Check on a real desktop browser; the step lengths (3/2/2.5/5 s in `src/ui.ts`) are unchanged.
 

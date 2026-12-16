@@ -102,6 +102,16 @@ export class UI {
     $('panel').addEventListener('click', (e) => {
       if (e.target === $('panel')) this.closePanel();
     });
+    // a click beside the race list closes it, like the journal
+    $('race-panel').addEventListener('click', (e) => {
+      if (e.target === $('race-panel')) this.hideRoutes();
+    });
+    // listens on the window so it also works while typing a name in the journal
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== CONFIG.keys.closeMenu || e.repeat || e.isComposing) return;
+      if (!$('panel').hidden) this.closePanel();
+      else if (!$('race-panel').hidden) this.hideRoutes();
+    });
     $('card').addEventListener('click', () => $('card').classList.remove('on'));
     $('tut-skip').addEventListener('click', () => this.endTutorial());
     $('replay').addEventListener('click', () => {

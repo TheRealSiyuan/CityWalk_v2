@@ -2,6 +2,23 @@
 
 Verified work only. Newest first.
 
+## 2026-12-16
+
+**Implemented**
+- **Desktop: Esc now closes the journal and the race list** (the buttons say so), and a click beside
+  the race list closes it, as it already did for the journal. A name typed in the journal is kept.
+
+**Verified**
+- Build: 0 TS errors. Unit: 157 passed. Browser: 18 of 18 passed on the second full run (1 new).
+  On the first run the mobile load test failed its canvas colour count; it then passed alone both
+  with and without this change, and in the second full run. CrazyGames package scan: passed.
+- Not verified: a real desktop browser, or Esc in a fullscreen portal frame (browsers use Esc to
+  leave fullscreen).
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the small-phone race hint (roadmap, Next).
+
 ## 2026-12-15
 
 **Implemented**
