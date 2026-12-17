@@ -19,6 +19,8 @@ Verified work only. Newest first.
 - The first push (d9e7bfd, run 49987280273) failed its new test in CI and was **not deployed**: CI's
   wider font pushed Share off a 320 px screen. Fixed by tightening the narrow layout; the test now
   forces a wide font.
+- GitHub Actions run 49988859631 (commit 06829bb): build, e2e and deploy all succeeded. The live
+  page was not opened.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
