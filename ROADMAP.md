@@ -55,8 +55,8 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
-- Small phones (seen 2026-12-16 in a headless 320×568 screenshot): the first-race hint box covers
-  the character for its few seconds. Move or shrink it on narrow screens.
+- Small phones (done 2026-12-17): Share button was cut off on 320–360 px wide screens and the
+  first-race hint covered the character; both fixed. Check on a real small phone.
 
 - Desktop menus (done 2026-12-16): Esc closes the journal and race list. Check on a real desktop.
 

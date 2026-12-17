@@ -2,6 +2,25 @@
 
 Verified work only. Newest first.
 
+## 2026-12-17
+
+**Implemented**
+- **Fixed: on narrow phones the Share button was cut off** at the right edge (seen at 320 and 360 px
+  wide, a very common Android width). The top bar is now tighter at 400 px and below; at 340 px and
+  below the small "found" word is hidden.
+- **Fixed: the first-race hint covered the character** on small upright phones (screen height up to
+  720 px). It now sits just above the Swing and Jump buttons.
+
+**Verified**
+- Build: 0 TS errors. Unit: 157 passed. Browser: 19 of 19 passed locally (1 new: 320×568, 360×640
+  and 375×667; Share stays on screen with 13/13 found and 12 players, hint sits between the
+  character and the buttons). CrazyGames package scan: passed.
+- Looked at headless screenshots at 320, 360, 375 and 390 px wide. Not verified: a real phone.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-16
 
 **Implemented**

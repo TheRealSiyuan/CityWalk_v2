@@ -74,6 +74,14 @@
       #players .dot { width: 9px; height: 9px; border-radius: 50%; background: #b9ad9c; }
       #players.online .dot { background: #59b86a; }
       body.solo #share, body.solo #players { display: none; }
+      /* narrow phones: tighten the top bar so Share stays on screen */
+      @media (max-width: 400px) {
+        #top { gap: 6px; }
+        #top .chip { padding: 8px 10px; font-size: 14px; gap: 5px; }
+      }
+      @media (max-width: 340px) {
+        #progress small { display: none; }
+      }
       #compass {
         position: fixed; left: 50%; top: calc(62px + var(--sat)); transform: translateX(-50%); pointer-events: none;
         font-size: 13px; font-weight: 700; padding: 6px 12px 6px 8px;
@@ -221,6 +229,10 @@
         #race-actions { position: fixed; right: calc(10px + var(--sar)); top: calc(58px + var(--sat)); }
         #race-hint { top: auto; bottom: calc(14px + var(--sab)); width: min(300px, 34vw); font-size: 13px; }
         #countdown { font-size: 72px; padding-top: 70px; }
+      }
+      /* small upright phones: the hint goes just above the thumb buttons so it does not cover your character */
+      @media (max-height: 720px) and (orientation: portrait) {
+        #race-hint { top: auto; bottom: calc(140px + var(--sab)); width: min(330px, calc(100vw - 36px)); font-size: 13px; }
       }
       #countdown.pop { animation: pop 0.9s ease-out; }
       @keyframes pop { 0% { transform: scale(1.5); opacity: 0; } 20% { opacity: 1; } 100% { transform: scale(1); opacity: 0.9; } }

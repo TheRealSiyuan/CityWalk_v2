@@ -1014,6 +1014,32 @@ test('short wide screens: race controls stay off the middle of the screen', asyn
   }
 });
 
+test('small phones: Share stays on screen and the first-race hint leaves the character visible', async ({ browser }) => {
+  for (const viewport of [{ width: 320, height: 568 }, { width: 360, height: 640 }, { width: 375, height: 667 }]) {
+    const ctx = await browser.newContext({ viewport, hasTouch: true, isMobile: true, baseURL: 'http://localhost:4173' });
+    const page = await ctx.newPage();
+    await page.goto(url(`smallphone${viewport.width}`));
+    await ready(page);
+    await page.locator('#tut-skip').tap();
+    await page.locator('#next-go').tap();
+    const hint = page.locator('#race-hint');
+    await expect(hint).toBeVisible();
+    const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    const h = await box('#race-hint');
+    expect(h.y).toBeGreaterThan(viewport.height * 0.6); // below the character, who stands mid-screen
+    expect(h.y + h.height).toBeLessThanOrEqual((await box('#btn-swing')).y); // above the thumb buttons
+    await page.screenshot({ path: `screenshots/small-phone-${viewport.width}.png` });
+    // the widest the top bar gets: every landmark found and a two-digit room
+    await page.evaluate(() => {
+      document.getElementById('count')!.textContent = '13/13';
+      document.getElementById('pcount')!.textContent = '12';
+    });
+    const share = await box('#share');
+    expect(share.x + share.width).toBeLessThanOrEqual(viewport.width - 8);
+    await ctx.close();
+  }
+});
+
 test('frame rate capped at 30: the picture stays sharp instead of dropping to the lowest resolution', async ({ page }) => {
   await page.goto('/?solo=1');
   await ready(page);
