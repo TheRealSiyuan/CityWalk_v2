@@ -1029,7 +1029,8 @@ test('small phones: Share stays on screen and the first-race hint leaves the cha
     expect(h.y).toBeGreaterThan(viewport.height * 0.6); // below the character, who stands mid-screen
     expect(h.y + h.height).toBeLessThanOrEqual((await box('#btn-swing')).y); // above the thumb buttons
     await page.screenshot({ path: `screenshots/small-phone-${viewport.width}.png` });
-    // the widest the top bar gets: every landmark found and a two-digit room
+    // the widest the top bar gets: every landmark found, a two-digit room and a wide device font
+    await page.addStyleTag({ content: 'body, button { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
     await page.evaluate(() => {
       document.getElementById('count')!.textContent = '13/13';
       document.getElementById('pcount')!.textContent = '12';
