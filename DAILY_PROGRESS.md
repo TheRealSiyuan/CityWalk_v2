@@ -14,7 +14,7 @@ Verified work only. Newest first.
 - Build: 0 TS errors. Unit: 159 passed (2 new, `tests/nowebgl.test.ts`). Browser: 20 of 20 passed locally
   (1 new: WebGL blocked, the message shows and the splash stays). CrazyGames package scan: passed.
 - Not verified: a real device without WebGL (the test blocks it in headless Chromium); how the message
-  looks on other browsers. The live page could not be opened from this environment.
+  looks on other browsers. GitHub Actions run 50235611396 (commit 23ef39b): build, e2e and deploy all succeeded. The live page could not be opened from this environment.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
