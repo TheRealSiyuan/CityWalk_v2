@@ -1112,3 +1112,20 @@ test('desktop: Esc and a click outside close the journal and the race list', asy
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+test('no WebGL: the splash explains the problem instead of hanging on "CityWalk"', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, baseURL: 'http://localhost:4173' });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (/webgl/.test(type)) return null;
+      return (real as (...a: unknown[]) => unknown).call(this, type, ...rest) as never;
+    } as typeof real;
+  });
+  await page.goto(url('nowebgl'));
+  await expect(page.locator('#loading-error')).toBeVisible();
+  await expect(page.locator('#loading')).toContainText('CityWalk needs WebGL');
+  await expect(page.locator('#loading')).not.toHaveClass(/gone/);
+  await ctx.close();
+});

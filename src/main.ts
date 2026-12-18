@@ -1,3 +1,4 @@
+import { showNoWebGL } from './nowebgl';
 import * as THREE from 'three';
 import { CONFIG } from './config';
 import { Input } from './input';
@@ -50,7 +51,13 @@ const shareUrl = (): string =>
 
 // --- renderer -------------------------------------------------------------------
 const dpr = window.devicePixelRatio || 1;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 2, powerPreference: 'high-performance', stencil: false });
+let renderer: THREE.WebGLRenderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 2, powerPreference: 'high-performance', stencil: false });
+} catch (err) {
+  showNoWebGL(document.getElementById('loading'));
+  throw err;
+}
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 const resolution = new Resolution(Math.min(dpr, CONFIG.perf.maxPixelRatio));
 let pixelRatio = resolution.ratio;
