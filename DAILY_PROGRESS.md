@@ -12,7 +12,7 @@ Verified work only. Newest first.
 **Verified**
 - Build: 0 TS errors. Unit: 159 passed. Browser: 21 of 21 passed locally (1 new: with reduced motion
   on, the touch-hint animations are off; with it off, they still run). CrazyGames package scan: passed.
-- Not verified: how it feels on a real device with the setting on. Deploy result: see below.
+- Not verified: how it feels on a real device with the setting on. GitHub Actions run 50451180961 (commit 9e3599c): build, e2e and deploy all succeeded. The live page was not opened. The commit also refreshed the regenerated test screenshots.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
