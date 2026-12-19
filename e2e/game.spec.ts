@@ -1129,3 +1129,22 @@ test('no WebGL: the splash explains the problem instead of hanging on "CityWalk"
   await expect(page.locator('#loading')).not.toHaveClass(/gone/);
   await ctx.close();
 });
+
+test('reduced motion: decorative animations are switched off, and stay on otherwise', async ({ browser }) => {
+  for (const reduce of [false, true]) {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      baseURL: 'http://localhost:4173',
+      reducedMotion: reduce ? 'reduce' : 'no-preference',
+    });
+    const page = await ctx.newPage();
+    await page.goto(url(`motion${reduce ? 1 : 0}`));
+    const names = await page.evaluate(() => {
+      const get = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo).animationName;
+      return { look: get('#ghost-look'), move: get('#ghost-move', '::after') };
+    });
+    if (reduce) expect(names).toEqual({ look: 'none', move: 'none' });
+    else expect(names).toEqual({ look: 'sweep', move: 'nudge' });
+    await ctx.close();
+  }
+});

@@ -2,6 +2,22 @@
 
 Verified work only. Newest first.
 
+## 2026-12-19
+
+**Implemented**
+- **Reduced motion respected everywhere.** Players whose device asks for less motion (an accessibility
+  setting on phones and desktops) no longer get the button pulses, touch-hint sweeps, the miss shake
+  or the countdown pop. Before, only the medal pop honoured the setting. Everyone else is unchanged.
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed. Browser: 21 of 21 passed locally (1 new: with reduced motion
+  on, the touch-hint animations are off; with it off, they still run). CrazyGames package scan: passed.
+- Not verified: how it feels on a real device with the setting on. Deploy result: see below.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-18
 
 **Implemented**

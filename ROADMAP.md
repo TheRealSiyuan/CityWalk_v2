@@ -55,6 +55,8 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Reduced motion (done 2026-12-19): all CSS animations switch off when the device asks for less motion. Check with the setting on in a real phone's accessibility options.
+
 - No WebGL (done 2026-12-18): the loading splash now explains it and how to fix it. Seen only in a test browser with WebGL blocked.
 
 - Small phones (done 2026-12-17): Share button was cut off on 320–360 px wide screens and the
