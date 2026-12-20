@@ -2,6 +2,22 @@
 
 Verified work only. Newest first.
 
+## 2026-12-20
+
+**Implemented:** nothing in the game. A health check only. The remaining "Now" items need an owner
+playtest, a real device or an owner approval, and I did not want to tune feel or medal difficulty
+from bot runs alone.
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed. `npm audit --omit=dev`: 0 vulnerabilities.
+- Browser tests were not re-run (no game code changed). Latest deploy run 50451180961 (commit 9e3599c): success.
+- Checked and found already handled: input released on window blur, audio paused when the tab is hidden,
+  storage failures guarded.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest and the itch.io / CrazyGames approvals in `DECISIONS.md`; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-19
 
 **Implemented**
