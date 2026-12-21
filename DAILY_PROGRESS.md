@@ -12,7 +12,7 @@ Verified work only. Newest first.
 **Verified**
 - Build: 0 TS errors. Unit: 159 passed. Browser: 21 of 21 passed locally (the desktop Esc-menus test now also
   checks M toggles the saved setting, and that M typed in the name box does not).
-- Not verified: how it feels with a real keyboard and mouse. Deploy result: see the line below.
+- Not verified: how it feels with a real keyboard and mouse. GitHub Actions run 50738487889 (commit bf56763): the first attempt failed one browser test (desktop test, the Enter key did not take the race card within 5 s; not the M key, and it passed 21 of 21 locally), so nothing deployed. A re-run of the failed jobs passed and deployed. That is a new, rare flake in the desktop Enter-to-accept test (CI timing), not yet fixed. The live page was not opened.
 
 **Money earned:** £0 (not yet published on a paying channel).
 
