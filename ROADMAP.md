@@ -55,6 +55,8 @@ Ordered by impact on getting real players and the first revenue.
 
 ## Next
 
+- Sound key (done 2026-12-21): M toggles sound on desktop, also while the cursor is locked. Check with a real keyboard.
+
 - Reduced motion (done 2026-12-19): all CSS animations switch off when the device asks for less motion. Check with the setting on in a real phone's accessibility options.
 
 - No WebGL (done 2026-12-18): the loading splash now explains it and how to fix it. Seen only in a test browser with WebGL blocked.

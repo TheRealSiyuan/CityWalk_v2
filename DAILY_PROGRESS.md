@@ -2,6 +2,22 @@
 
 Verified work only. Newest first.
 
+## 2026-12-21
+
+**Implemented**
+- **Desktop: press M to turn sound on or off**, including while mouse-look has the cursor locked (before, you
+  had to press Esc, open the journal and click). The first-visit key hint now ends "M sound". Ignored while
+  typing a name, with Ctrl/Cmd/Alt held, and on touch devices. The key is `keys.toggleSound` in `src/config.ts`.
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed. Browser: 21 of 21 passed locally (the desktop Esc-menus test now also
+  checks M toggles the saved setting, and that M typed in the name box does not).
+- Not verified: how it feels with a real keyboard and mouse. Deploy result: see the line below.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest and the itch.io / CrazyGames approvals in `DECISIONS.md`; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-20
 
 **Implemented:** nothing in the game. A health check only. The remaining "Now" items need an owner

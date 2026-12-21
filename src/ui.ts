@@ -127,10 +127,19 @@ export class UI {
       $('keys').hidden = false;
       window.setTimeout(() => ($('keys').hidden = true), 20000);
     }
-    $('mute').addEventListener('click', () => {
+    const toggleMute = (): void => {
       this.settings.muted = !this.settings.muted;
       this.saveSettings();
       this.onMute?.(this.settings.muted);
+    };
+    $('mute').addEventListener('click', toggleMute);
+    // M toggles sound from the keyboard (desktop only; not while typing a name)
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== CONFIG.keys.toggleSound || e.repeat || e.isComposing || this.touch) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) return;
+      toggleMute();
     });
     $('cam-speed').addEventListener('click', () => {
       this.settings.camSpeed = nextCamSpeed(this.settings.camSpeed);

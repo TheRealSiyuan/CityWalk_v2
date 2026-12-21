@@ -229,6 +229,7 @@ export const CONFIG = {
     quitRace: 'KeyQ', // leave the current race (or close the finish card) without releasing the mouse
     acceptOffer: 'Enter', // take the one-tap race card while mouse-look has the cursor locked
     closeMenu: 'Escape', // close the journal or the race list
+    toggleSound: 'KeyM', // sound on/off without leaving mouse-look
   },
 };
 

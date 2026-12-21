@@ -1092,8 +1092,18 @@ test('desktop: Esc and a click outside close the journal and the race list', asy
   await ready(page);
   await page.locator('#tut-skip').click();
 
+  // M toggles sound, but not while a name is being typed
+  await page.keyboard.press('KeyM');
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('citywalk.settings') || '{}').muted)).toBe(true);
+  await page.keyboard.press('KeyM');
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('citywalk.settings') || '{}').muted)).toBe(false);
+
   await page.locator('#progress').click();
   await expect(page.locator('#close')).toHaveText('Done (Esc)');
+  await expect(page.locator('#mute')).toHaveText('Sound: on');
+  await page.locator('#name').fill('Esc Tester');
+  await page.keyboard.press('KeyM'); // typed into the name box, not a toggle
+  await expect(page.locator('#mute')).toHaveText('Sound: on');
   await page.locator('#name').fill('Esc Tester'); // Esc works from the name box and keeps the name
   await page.keyboard.press('Escape');
   await expect(page.locator('#panel')).toBeHidden();
