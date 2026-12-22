@@ -90,6 +90,10 @@ scene.add(world.group);
 const sfx = new Sfx();
 let hum = { gain: 0, freq: 0 };
 const ui = new UI(shareUrl);
+// clicking into the game (mouse-look) shows the player is still deciding: the daily card stays a while longer
+document.addEventListener('pointerlockchange', () => {
+  if (document.pointerLockElement) ui.keepNextUp();
+});
 const input = new Input(document.getElementById('touch')!);
 input.onFirstGesture = () => sfx.start();
 for (const ev of ['pointerup', 'touchend', 'click', 'keyup']) document.addEventListener(ev, () => sfx.resume(), { passive: true });

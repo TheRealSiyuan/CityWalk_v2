@@ -83,6 +83,7 @@ export class UI {
   onFirstTutorialEnd: (() => void) | null = null;
   private tutFirst = false;
   private nextTimer = 0;
+  private nextSecs = 0; // auto-hide seconds of the card now showing (0 = waits for an answer)
   private hintTimer = 0;
 
   constructor(private shareUrl: () => string) {
@@ -540,7 +541,15 @@ export class UI {
     $('next-up').hidden = false;
     clearTimeout(this.nextTimer);
     const secs = hideAfter ?? (kicker ? 0 : CONFIG.firstRun.suggestSeconds);
+    this.nextSecs = secs;
     if (secs > 0) this.nextTimer = window.setTimeout(() => this.hideNextUp(), secs * 1000);
+  }
+
+  /** The player is still engaged (clicked into the game): give a self-hiding card a fresh full countdown. */
+  keepNextUp(): void {
+    if (!this.nextUpShowing || this.nextSecs <= 0) return;
+    clearTimeout(this.nextTimer);
+    this.nextTimer = window.setTimeout(() => this.hideNextUp(), this.nextSecs * 1000);
   }
 
   get nextUpShowing(): boolean {

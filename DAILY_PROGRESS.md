@@ -2,6 +2,20 @@
 
 Verified work only. Newest first.
 
+## 2026-12-22
+
+**Implemented**
+- **Desktop: the daily-race card no longer vanishes while you are clicking into the game.** The "Race it (Enter)" card hides itself after 15 s. A desktop player who reads it, then clicks to start mouse-look, could lose it (and the Enter shortcut) just before pressing Enter. Locking the mouse now restarts the card's 15 s. Phones and the "challenge" card (which waits for an answer) are unchanged.
+- Likely cause of the 2026-12-21 CI flake (Enter did not take the card): the 15 s window running out on a slow CI frame. This is a hypothesis; I could not reproduce the flake locally, even with 4 busy CPU loops, so I cannot say it is fixed.
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed. Browser: 22 of 22 passed locally (1 new: after 10 s, a click into the game, and a wait past 17 s, the card is still up and Enter takes it). The new test fails with the change removed and passes with it.
+- Not verified: feel with a real mouse and keyboard.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest and the itch.io / CrazyGames approvals in `DECISIONS.md`; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-21
 
 **Implemented**

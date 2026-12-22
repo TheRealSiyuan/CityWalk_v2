@@ -1158,3 +1158,24 @@ test('reduced motion: decorative animations are switched off, and stay on otherw
     await ctx.close();
   }
 });
+
+test('desktop: clicking into the game keeps the daily-race card up past its normal 15 s', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, hasTouch: false, isMobile: false, baseURL: 'http://localhost:4173' });
+  const page = await ctx.newPage();
+  const errors = trackErrors(page);
+  await page.goto(url('cardkeeptest'));
+  await ready(page);
+  await page.locator('#tut-skip').click();
+  await expect(page.locator('#next-up')).toBeVisible();
+  const shownAt = Date.now();
+  await page.waitForTimeout(10_000); // 5 s left of the 15 s
+  await page.mouse.click(200, 400);
+  await expect.poll(() => page.evaluate(() => !!document.pointerLockElement)).toBe(true);
+  // wait until well past the original 15 s deadline (the lock restarted the countdown)
+  await page.waitForTimeout(Math.max(0, shownAt + 17_000 - Date.now()));
+  await expect(page.locator('#next-up')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#race-hud')).toBeVisible();
+  await ctx.close();
+  expect(errors).toEqual([]);
+});
