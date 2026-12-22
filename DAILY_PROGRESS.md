@@ -10,6 +10,7 @@ Verified work only. Newest first.
 
 **Verified**
 - Build: 0 TS errors. Unit: 159 passed. Browser: 22 of 22 passed locally (1 new: after 10 s, a click into the game, and a wait past 17 s, the card is still up and Enter takes it). The new test fails with the change removed and passes with it.
+- GitHub Actions run 50985479045 (commit 9cd1b9f): build, e2e and deploy all succeeded on the first attempt. The live page was not opened.
 - Not verified: feel with a real mouse and keyboard.
 
 **Money earned:** £0 (not yet published on a paying channel).
