@@ -2,6 +2,19 @@
 
 Verified work only. Newest first.
 
+## 2026-12-23
+
+**Implemented:** nothing in the game. A health check only. Every remaining "Now" item needs an owner playtest, a real device or an owner approval (itch.io, CrazyGames), and I did not want to tune feel or medal difficulty from bot runs alone. I looked at the desktop first-visit screen (1280x720 headless screenshot) and saw nothing to fix.
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed. Browser: 22 of 22 passed locally (4.5 min), including the desktop tests from the 12-21 flake. No flake seen this run, which is one run and proves little.
+- Latest deploy run 50985479045 (commit 9cd1b9f, 12-22): success. The live page was not opened.
+- Not verified: feel on a real phone or with a real mouse and keyboard.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest and the itch.io / CrazyGames approvals in `DECISIONS.md`; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-22
 
 **Implemented**
