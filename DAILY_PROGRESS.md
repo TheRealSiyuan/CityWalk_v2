@@ -2,6 +2,18 @@
 
 Verified work only. Newest first.
 
+## 2026-12-26
+
+**Implemented:** nothing in the game. A health check only. Every remaining "Now" item needs an owner playtest, a real device or an owner approval (itch.io, CrazyGames, both waiting since October); tuning feel or medal difficulty from bot runs alone would be guesswork.
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed. `npm audit --omit=dev`: 0 vulnerabilities. Browser tests not re-run (no game code changed).
+- Latest deploy run 50985479045 (commit 9cd1b9f, 12-22): success; no newer push to main. The live page could not be fetched from this environment (network policy), so it was not checked.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest and the itch.io / CrazyGames approvals in `DECISIONS.md`; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-25
 
 **Implemented:** nothing in the game. A health check only. The remaining "Now" items still need an owner playtest, a real device or an owner approval, and I did not tune feel or medal difficulty from bot runs. Both launch approvals in `DECISIONS.md` have now been waiting since 2026-10-26 / 2026-10-28; with no players and no listing, more polish has little left to prove.
