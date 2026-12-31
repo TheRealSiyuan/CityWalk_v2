@@ -2,6 +2,18 @@
 
 Verified work only. Newest first.
 
+## 2026-12-31
+
+**Implemented:** nothing in the game. A health check only, for the same reason as the last nine days: every remaining "Now" item needs an owner playtest, a real device or an owner approval (itch.io since 2026-10-26, CrazyGames since 2026-10-28).
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed. `npm audit --omit=dev`: 0 vulnerabilities. Browser tests not re-run (no game code changed).
+- Latest deploy run 50985479045 (commit 9cd1b9f, 12-22): success; no newer game push to main. The live page was not opened.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest and the itch.io / CrazyGames approvals in `DECISIONS.md`; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-30
 
 **Implemented:** nothing in the game. A health check only, for the same reason as the last eight days: every remaining "Now" item needs an owner playtest, a real device or an owner approval (itch.io since 2026-10-26, CrazyGames since 2026-10-28).
