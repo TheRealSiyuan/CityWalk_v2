@@ -66,7 +66,7 @@ describe('landmark race', () => {
     const { stops: n, minLeg, maxLeg } = CONFIG.daily;
     const seen = new Set<string>();
     const day0 = Date.UTC(2026, 0, 1);
-    for (let i = 0; i < 365; i++) {
+    for (let i = 0; i < 730; i++) {
       const key = dayKey(new Date(day0 + i * 86400_000));
       const r = dailyRoute(key);
       expect(r.id).toBe(`daily-${key}`);
@@ -93,7 +93,7 @@ describe('landmark race', () => {
       expect(-Math.sin(r.start.yaw) * (dx / len) - Math.cos(r.start.yaw) * (dz / len)).toBeCloseTo(1, 6);
       seen.add(r.stops.join('>'));
     }
-    expect(seen.size).toBeGreaterThan(100); // plenty of variety across a year
+    expect(seen.size).toBeGreaterThan(100); // plenty of variety across two years (2026 and 2027)
   });
 
   it('daily personal bests are kept per day', () => {

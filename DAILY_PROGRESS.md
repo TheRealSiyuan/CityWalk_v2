@@ -2,6 +2,18 @@
 
 Verified work only. Newest first.
 
+## 2027-01-01
+
+**Implemented:** a test-only change. The daily-route test covered 2026 only; it now checks all 730 days of 2026 and 2027, so the year rollover (today) is covered. No game code changed and no player-visible change.
+
+**Verified**
+- Build: 0 TS errors. Unit: 159 passed (the extended daily test included). Browser: 22 passed (chromium-1243 via `PW_CHROMIUM_PATH`).
+- Deploy: not triggered by this commit (`[skip ci]`); latest deploy run 50985479045 (12-22) is still the live one. The live page was not opened.
+
+**Money earned:** £0 (not yet published on a paying channel).
+
+**Next task:** owner playtest and the itch.io / CrazyGames approvals in `DECISIONS.md`; otherwise the slow-join question (roadmap item 0).
+
 ## 2026-12-31
 
 **Implemented:** nothing in the game. A health check only, for the same reason as the last nine days: every remaining "Now" item needs an owner playtest, a real device or an owner approval (itch.io since 2026-10-26, CrazyGames since 2026-10-28).
